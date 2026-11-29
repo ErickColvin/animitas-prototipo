@@ -52,9 +52,12 @@ html{background:#0e0c0b}
   --on-amber:#1b1109; --focus:#ffd27a; --warn:#e8998a; --stage:#0e1118; --veil:rgba(8,9,13,.6);
   --sky-top:#0b1020; --sky-low:#241a1c; --haze:#d9ad78; --haze-a:rgba(217,173,120,.12); --pool:#ffb450; --vig:#05060a; --glow-top:rgba(240,166,60,.14); --shadow:rgba(0,0,0,.5);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-  --map-bg:#0a0e16; --land:#141b28; --land-line:#2a354b; --river:#1b3550; --river-hi:#7aa5cf; --river-dash:#35648f; --land-has:#222329; --mt-3:#232d42;
+  --map-bg:#0a0e16; --land:#1b1813; --land-line:#52422d; --river:#1f4a73; --river-hi:#8fb8dc; --river-dash:#4a82b4; --land-has:#2e251a; --mt-3:#232d42;
   --mt-1:#151b29; --mt-2:#1d2536; --mt-rim:#3a4863; --hill:#1b2a22; --hill-line:#355140;
-  --m-land:#14110e; --m-land-2:#171310; --m-water:#0f2740; --m-river:#1f4a73; --m-river-hi:#6f93b5; --m-road:#211a14; --m-road-hi:#3a2d21; --m-road-top:#5b4733; --m-park:#14211a; --m-cem:#1b1a15; --m-bld:#1a1511; --m-rail:#241d17; --m-halo:rgba(14,12,11,.9);
+  --m-land:#19140f; --m-land-2:#1e1812; --m-water:#12304d; --m-river:#2a5f8f; --m-river-hi:#9cc0e2; --m-river-glow:rgba(110,170,225,.34); --m-road:#271d14; --m-road-hi:#3a2c1e; --m-road-top:#9a7234; --m-road-glow:rgba(240,166,60,.26); --m-park:#1c2c20; --m-cem:#2a2417; --m-bld:#2a2018; --m-rail:#35291e; --m-halo:rgba(14,10,7,.92); --m-label:#eadfc8;
+  --hh:calc(56px + env(safe-area-inset-top,0px));
+  --mat:rgba(32,23,16,.70); --mat-solid:#211810; --mat-line:rgba(255,210,122,.16); --mat-hi:rgba(255,226,170,.10); --hdr-a:rgba(14,10,7,.82); --hdr-b:rgba(14,10,7,.46); --hdr-map-a:rgba(14,10,7,1); --hdr-map-b:rgba(14,10,7,.96); --scrim:rgba(8,6,4,.78); --vig-soft:rgba(5,6,10,.55); --stage-glow:rgba(240,166,60,.12);
+  --halo-1:rgba(255,176,80,.34); --halo-2:rgba(255,176,80,.10); --halo-sel:rgba(255,196,110,.55); --clu-a:#4a3320; --clu-b:#1c140e;
   --tray:var(--bg-2); --tray-hi:var(--surface-2); --tray-line:var(--line);
   --floor-a:#231c14; --floor-b:#0e0b08; --stone-lt:#b3a78f;
   --ink:#1b130d; --wax:#efe6cf; --wax-old:#8d7f67; --flame:#ffb347; --flame-core:#fff1c2; --flame-out:#ff8a2a;
@@ -67,11 +70,11 @@ html{background:#0e0c0b}
   --p-cal:#e9e4d6; --p-celeste:#8fc1d9; --p-azul:#3c64a8; --p-verde:#4f8a62; --p-oxido:#a2442b; --p-amarillo:#e0b83a; --p-zinc:#9aa0a6;
   --font-head:'Newsreader',Georgia,'Times New Roman',serif;
   --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --r-sm:3px; --r-md:8px; --ease:cubic-bezier(.23,1,.32,1);
+  --r-sm:3px; --r-md:8px; --ease:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scrollbar-color:var(--line) var(--bg)}
+html{scroll-padding-top:var(--hh);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scrollbar-color:var(--line) var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;caret-color:var(--amber)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 46% at 50% -8%,var(--glow-top),transparent 70%)}
 ::selection{background:var(--amber-a2);color:var(--text)}
@@ -82,30 +85,32 @@ a,button,label,.mk,.opt,.sw{touch-action:manipulation}
 button,.btn,.nav a,.mk,.opt .face,.sw span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.outer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:max(0px,env(safe-area-inset-top,0px));padding-bottom:max(0px,env(safe-area-inset-bottom,0px))}
+.outer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(0px,env(safe-area-inset-bottom,0px))}
 .wrap{max-width:1200px;margin:0 auto}
 
-/* banda de prototipo y salto al contenido */
-.proto{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0 calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px dashed var(--line);font-size:14px;line-height:1.4;color:var(--text-dim);text-align:center}
-.proto strong{color:var(--amber-hi);font-weight:600}
+/* salto al contenido */
 .skip{position:absolute;left:16px;top:-80px;z-index:70;background:var(--amber);color:var(--on-amber);padding:10px 16px;border-radius:var(--r-sm);font-weight:600;text-decoration:none}
 .skip:focus{top:8px}
 
-/* cabecera */
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:18px 0 14px;border-bottom:1px solid var(--line-soft)}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.brand svg{flex:none;width:26px;height:38px;overflow:visible;filter:drop-shadow(0 0 10px var(--amber-a2))}
-.brand h1{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.015em;font-weight:500}
-.brand p{color:var(--text-dim);font-size:15px;margin-top:4px}
-@media(min-width:720px){.brand p{white-space:nowrap}}
-.nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav a{color:var(--text-dim);text-decoration:none;padding:10px 14px;border-bottom:2px solid transparent;min-height:44px;display:inline-flex;align-items:center;transition:color .15s var(--ease),border-color .15s var(--ease)}
-@media(hover:hover){.nav a:hover{color:var(--text)}}
+/* cabecera: una franja minima y translucida; el contenido pasa por debajo */
+.top{position:fixed;z-index:50;top:0;left:0;right:0;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(to bottom,var(--hdr-a),var(--hdr-b));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--mat-line)}
+/* sobre el mapa WebGL el desenfoque de la cabecera deja una franja sin dibujar (visto en Chrome con SwiftShader): ahi va un degradado mas opaco y sin blur */
+html.vmapa .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(to bottom,var(--hdr-map-a),var(--hdr-map-b))}
+.hin{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.brandrow{display:flex;align-items:center;gap:14px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none;width:20px;height:30px;overflow:visible;filter:drop-shadow(0 0 8px var(--amber-a2))}
+.brand h1{font-size:23px;letter-spacing:-.01em;font-weight:500}
+.chip{font-size:12px;line-height:1.3;letter-spacing:.04em;color:var(--text-dim);padding:3px 10px;border:1px dashed var(--line);border-radius:999px;white-space:nowrap}
+.nav{display:flex;gap:2px}
+.nav a{color:var(--text-dim);text-decoration:none;padding:0 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;white-space:nowrap;transition:color .15s var(--ease),background-color .15s var(--ease)}
+@media(hover:hover) and (pointer:fine){.nav a:hover{color:var(--text)}}
 .nav a:active{color:var(--text)}
-.nav a[aria-current="page"]{color:var(--amber-hi);border-bottom-color:var(--amber)}
+.nav a[aria-current="page"]{color:var(--amber-hi);background:var(--amber-a1)}
+.n-short,.c-short{display:none}
 
 /* vistas */
-.view{display:none;padding:28px 0 56px}
+.view{display:none;padding:calc(var(--hh) + 40px) 0 72px}
 .view.on{display:block;animation:vin .16s var(--ease)}
 #view-animita.on{animation:none}
 @keyframes vin{from{opacity:0}to{opacity:1}}
@@ -114,6 +119,7 @@ button,.btn,.nav a,.mk,.opt .face,.sw span{-webkit-user-select:none;user-select:
 .view h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px;letter-spacing:-.01em}
 .view h2:focus{outline:none}
 .lead{color:var(--text-dim);max-width:60ch}
+#view-construir .lead{font:italic 400 clamp(18px,2vw,21px)/1.5 var(--font-head);max-width:52ch;margin-top:6px}
 .small{font-size:14px;color:var(--text-dim)}
 /* aviso de ejemplo: una vez por vista */
 .tag{display:inline-block;font-size:12px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);padding:3px 8px;border:1px dashed var(--line);border-radius:var(--r-sm)}
@@ -129,11 +135,23 @@ button,.btn,.nav a,.mk,.opt .face,.sw span{-webkit-user-select:none;user-select:
 @media(hover:hover){.linkbtn:hover{color:var(--text)}}
 
 /* mapa */
-.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;margin-top:20px}
-.mapwrap{overscroll-behavior-x:contain;border:1px solid var(--line);background:var(--map-bg);overflow-x:auto;overflow-y:hidden;border-radius:var(--r-md);box-shadow:0 30px 60px -34px var(--shadow)}
-.mapin{position:relative;min-width:720px}
-.mapin>svg{display:block;width:100%;height:auto}
-.mapvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 52%,transparent 52%,var(--vig))}
+/* mapa inmersivo: la vista Mapa es la pantalla entera; no hay scroll de pagina que atrapar */
+html.vmapa,html.vmapa body{overflow:hidden;overscroll-behavior:none}
+#view-mapa{padding:0}
+#view-mapa.on{position:fixed;inset:0;z-index:1;animation:none}
+.mapstage{position:absolute;inset:0;overflow:hidden;isolation:isolate;--dw:0px;--peek:156px;background:radial-gradient(ellipse 70% 55% at 50% 46%,var(--stage-glow),transparent 72%),linear-gradient(to bottom,var(--sky-top),var(--sky-low) 92%)}
+@media(min-width:900px){.mapstage.dopen{--dw:356px}}
+/* velo superior: la cabecera translucida se lee sobre cualquier calle */
+.mapstage::before{content:"";position:absolute;left:0;right:0;top:0;height:210px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,var(--scrim),transparent)}
+/* mapa ilustrado: escena de carga y respaldo */
+.mapwrap{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none;transition:opacity .8s var(--ease) .1s,transform .9s var(--ease)}
+.mapwrap::-webkit-scrollbar{display:none}
+.mapwrap[hidden]{display:none}
+.mapstage.real .mapwrap{opacity:0;pointer-events:none;transform:scale(1.025)}
+.mapin{position:relative;height:100%;aspect-ratio:1000/640;min-width:100%}
+.mapin>svg{display:block;width:100%;height:100%}
+.mapvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 52%,transparent 56%,var(--vig))}
+@media(max-width:899px){.mapwrap{bottom:calc(var(--peek) - 28px)}}
 /* grano: capa estatica de HTML (mascara de ruido), no un filtro SVG */
 .mapvig::after,.scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--wax);opacity:.08;-webkit-mask-image:var(--grain);mask-image:var(--grain);-webkit-mask-size:200px 200px;mask-size:200px 200px}
 .scene::before{z-index:2}
@@ -162,105 +180,159 @@ button,.btn,.nav a,.mk,.opt .face,.sw span{-webkit-user-select:none;user-select:
 .fogd.f1{left:-8%;top:56%;width:68%;height:26%;will-change:transform;animation:drift 52s ease-in-out infinite alternate}
 .fogd.f2{left:50%;top:8%;width:48%;height:22%}
 @keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
-.boot .mk .ent{animation:lit .3s var(--ease) both;animation-delay:calc(var(--n,0)*55ms + 160ms)}
-.boot .pool{animation:poolin .7s var(--ease) both;animation-delay:calc(var(--n,0)*55ms + 160ms)}
+.boot .mk .ent{animation:lit .45s var(--ease) both;animation-delay:calc(min(var(--n,0),16)*70ms + 220ms)}
+.boot .pool{animation:poolin .9s var(--ease) both;animation-delay:calc(min(var(--n,0),16)*70ms + 220ms)}
 @keyframes lit{from{opacity:0;transform:translateY(5px) scale(.82)}to{opacity:1;transform:none}}
 @keyframes poolin{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}
 .tip{position:absolute;pointer-events:none;transform:translate(-50%,-100%);background:var(--surface);border:1px solid var(--line);padding:7px 12px;border-radius:var(--r-sm);font-size:14px;line-height:1.3;width:max-content;max-width:min(240px,70vw);text-align:center;overflow-wrap:anywhere;opacity:0;transition:opacity .12s var(--ease);z-index:2;box-shadow:0 8px 20px -8px var(--shadow)}
 .tip.on{opacity:1}
 .tip b{font:500 16px/1.25 var(--font-head);display:block}
 .tip span{color:var(--text-dim);font-size:14px}
-.mapnote{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--text-dim);font-size:14px}
-.mapnote strong{color:var(--text);font-weight:600}
-.swipe-hint{color:var(--amber-hi)}
-.okmsg{margin-top:12px;padding:10px 14px;background:var(--surface);border-left:2px solid var(--amber);border-radius:var(--r-sm);color:var(--amber-hi);max-width:60ch}
-.okmsg:empty{display:none}
+/* zona superior izquierda: titulo y avisos, sobre el mapa */
+.topzone{position:absolute;z-index:9;max-height:calc(100% - var(--hh) - 20px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;left:max(20px,env(safe-area-inset-left,0px));top:calc(var(--hh) + 16px);width:min(380px,calc(100% - 32px));display:flex;flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none}
+.topzone>*{pointer-events:auto}
+.topzone .intro{pointer-events:none;transition:opacity .2s var(--ease),visibility 0s}
+.mapstage.sheetopen .intro{opacity:0;visibility:hidden;transition:opacity .2s var(--ease),visibility 0s .2s} /* la hoja abierta cubre el titulo */
+.intro h2{font-size:clamp(25px,2.3vw,32px);margin:0 0 4px;letter-spacing:-.01em;text-shadow:0 1px 2px var(--shadow),0 2px 18px var(--shadow)}
+.intro .lead{font-size:15px;line-height:1.45;color:var(--text);opacity:.88;max-width:32ch;margin:0;text-shadow:0 1px 2px var(--shadow),0 2px 14px var(--shadow)}
+.pill,.okmsg,.pickbar,.dtoggle{background:var(--mat);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--mat-line);border-radius:14px;box-shadow:0 14px 30px -16px var(--shadow),inset 0 1px 0 var(--mat-hi);padding:9px 14px;font-size:14px;line-height:1.4;color:var(--text);margin:0}
+.okmsg{color:var(--amber-hi)}
+.okmsg:empty,.pill[hidden]{display:none}
+.mapwarn{color:var(--warn)}
+.pickbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 10px;padding:12px 14px;width:100%}
+.pickbar[hidden]{display:none}
+.pickbar p{flex:1 1 100%;color:var(--amber-hi);margin:0}
+.pickbar p:focus{outline:none}
+.pickbar .btn{min-height:44px;padding:8px 14px;flex:1 1 auto}
 main:focus{outline:none}
-@media(min-width:753px){.swipe-hint{display:none}}
-.swipe-hint{display:none}.svgon .swipe-hint{display:inline}
-@media(min-width:753px){.svgon .swipe-hint{display:none}}
-.side{display:flex;flex-direction:column;gap:16px;min-width:0}
-.card{background:var(--surface);box-shadow:inset 0 1px 0 rgba(255,210,122,.06);padding:16px;border-radius:var(--r-md)}
-.sel-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:2px 16px;align-items:end;background:var(--surface)}
-.sel-card svg{width:104px;height:104px;grid-row:1 / span 3;background:linear-gradient(to bottom,var(--sky-top),var(--sky-low) 80%,var(--stage));border-radius:var(--r-sm)}
-.sel-card h3{font-size:23px;letter-spacing:-.005em}
-.sel-card .small{margin:0}
-.sel-card .btn{grid-column:1 / -1;margin-top:14px}
-.alist{list-style:none;margin:0;padding:0 0 20px;max-height:min(340px,50svh);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:var(--r-md);scrollbar-color:var(--line) var(--bg-2);background:var(--bg-2);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+.loadnote{position:absolute;z-index:6;left:calc((100% - var(--dw) + 420px)/2);bottom:36px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:var(--mat);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--mat-line);font:italic 400 17px/1.3 var(--font-head);color:var(--text);white-space:nowrap;opacity:0;animation:fade .6s var(--ease) .7s forwards}
+.loadnote[hidden]{display:none}
+.loadnote svg{width:10px;height:16px;overflow:visible;flex:none}
+@media(max-width:899px){.loadnote{left:50%;bottom:calc(var(--peek) + 18px)}}
+.cardhost{position:absolute;z-index:6;left:max(20px,env(safe-area-inset-left,0px));bottom:28px;width:min(390px,calc(100% - var(--dw) - 40px))}
+.cardhost:empty{display:none}
+.dtoggle{position:absolute;z-index:7;right:16px;top:calc(var(--hh) + 12px);cursor:pointer;min-height:44px;display:none;align-items:center;gap:8px;transition:transform .12s var(--ease)}
+.dtoggle:active{transform:scale(.97)}
+@media(min-width:900px){.dtoggle{display:inline-flex}.mapstage.dopen .dtoggle{display:none}}
+/* tarjeta flotante de la animita elegida: material calido translucido */
+.fcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px 16px;align-items:center;padding:14px;border-radius:20px;background:var(--mat);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid var(--mat-line);box-shadow:0 26px 50px -20px var(--shadow),inset 0 1px 0 var(--mat-hi)}
+.fcard .thumb{display:block;width:96px;height:96px;border-radius:12px;background:linear-gradient(to bottom,var(--sky-top),var(--sky-low) 80%,var(--stage));box-shadow:inset 0 0 0 1px var(--mat-line)}
+.fc-t{min-width:0}
+.fcard h3{font-size:22px;line-height:1.15;letter-spacing:-.005em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fcard .small{margin:3px 0 0}
+.fcard .tag{margin-top:8px;font-size:12px;letter-spacing:0;text-transform:none;border-style:solid;border-color:var(--mat-line)}
+.fcard .btn{grid-column:1 / -1}
+.fcard.swap .thumb,.fcard.swap .fc-t{animation:cardin .3s var(--ease) both}
+.fcard.swap .fc-t{animation-delay:40ms}
+@keyframes cardin{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+/* panel de la lista: cajon lateral en escritorio, hoja arrastrable en celular */
+.sheet{position:absolute;z-index:8;display:flex;flex-direction:column;background:var(--mat);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid var(--mat-line);box-shadow:0 30px 60px -24px var(--shadow),inset 0 1px 0 var(--mat-hi);touch-action:none;-webkit-user-select:none;user-select:none}
+.sheet-list{display:flex;flex-direction:column;min-height:0;flex:1}
+.sh-h{display:flex;align-items:center;gap:10px;padding:14px 14px 8px 18px}
+.sh-h h3{font-size:22px;flex:1}
+.sh-h .cnt{font-size:14px;color:var(--text-dim)}
+.xbtn{min-height:44px;width:44px;padding:0}
+.xbtn svg{width:16px;height:16px}
+.grab{display:none;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:44px;padding:9px 0 3px;background:none;border:0;cursor:grab;color:var(--text-dim);font-size:13px;line-height:1.2}
+.grab .bar{width:40px;height:5px;border-radius:3px;background:var(--text-faint);opacity:.7}
+.sheet.dragging .grab{cursor:grabbing}
+.alist{list-style:none;margin:0;padding:0 8px 8px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-user-select:text;user-select:text}
 .alist li+li{border-top:1px solid var(--line-soft)}
-.alist button{display:grid;position:relative;width:100%;text-align:left;background:var(--bg-2);border:0;padding:10px 14px 10px 32px;min-height:50px;cursor:pointer;transition:background-color .15s var(--ease)}
-.alist button::before{content:"";position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--line);transition:background-color .2s var(--ease),transform .2s var(--ease)}
-@media(hover:hover){.alist button:hover{background:var(--surface)}.alist button:hover::before{background:var(--amber-lo)}}
-.alist button:active{background:var(--surface-2)}
-.alist button[aria-current="true"]{background:var(--surface)}
+.alist button{display:grid;position:relative;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px 10px 32px;min-height:52px;cursor:pointer;transition:background-color .15s var(--ease)}
+.alist button::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--line);transition:background-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+@media(hover:hover) and (pointer:fine){.alist button:hover{background:var(--amber-a1)}.alist button:hover::before{background:var(--amber-lo)}}
+.alist button:active{background:var(--amber-a2)}
+.alist button[aria-current="true"]{background:var(--amber-a1)}
 .alist button[aria-current="true"]::before{background:var(--flame);transform:scale(1.3);box-shadow:0 0 8px var(--amber-lo)}
 .alist b{font:500 16px/1.3 var(--font-head);overflow-wrap:anywhere}
 .alist span{color:var(--text-dim);font-size:14px;overflow-wrap:anywhere}
-.privacy-line,.avisos li{position:relative;font-size:14px;color:var(--text-dim);padding-left:16px}
+.sheet-foot{padding:10px 18px max(14px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:6px}
+.privacy-line,.avisos li{position:relative;font-size:13px;line-height:1.45;color:var(--text-dim);padding-left:16px}
 .privacy-line::before,.avisos li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--amber-lo)}
+.about summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--amber-hi);text-decoration:underline;text-underline-offset:3px}
+.about p{font-size:13px;line-height:1.45;color:var(--text-dim);margin:0 0 6px}
+.foot-osm{font-size:13px;color:var(--text-dim);margin:0}
+.foot-osm[hidden]{display:none}
+@media(min-width:900px){
+  .sheet{right:16px;top:calc(var(--hh) + 10px);bottom:16px;width:340px;border-radius:20px;transition:transform .45s var(--ease-drawer),opacity .3s var(--ease),visibility 0s}
+  .mapstage:not(.dopen) .sheet{transform:translateX(calc(100% + 28px));opacity:0;visibility:hidden;transition:transform .45s var(--ease-drawer),opacity .3s var(--ease),visibility 0s .45s}
+  .sheet-card:empty{display:none}
+}
+@media(max-width:899px){
+  .sheet{left:0;right:0;margin:0 auto;max-width:620px;bottom:0;height:calc(100% - var(--hh) - 8px);border-radius:22px 22px 0 0;border-bottom:0;transform:translateY(calc(100% - var(--peek)));will-change:transform}
+  .sh-h{display:none}
+  .grab{display:flex}
+  .sheet-card{padding:0 0 max(6px,env(safe-area-inset-bottom,0px))}
+  .sheet .fcard{grid-template-columns:64px minmax(0,1fr) auto;gap:2px 14px;padding:4px 16px 8px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .sheet .fcard .thumb{width:64px;height:64px;grid-row:1 / span 2;border-radius:10px}
+  .sheet .fcard .fc-t{grid-column:2;grid-row:1 / span 2}
+  .sheet .fcard h3{font-size:19px;-webkit-line-clamp:2}
+  .sheet .fcard .small{font-size:13px}
+  .sheet .fcard .tag{margin-top:4px}
+  .sheet .fcard .btn{grid-column:3;grid-row:1 / span 2;align-self:center;padding:8px 14px;min-height:44px}
+  .sheet:not([data-state="full"]) .alist{overflow:hidden;touch-action:none}
+  .sheet[data-state="full"] .alist{touch-action:pan-y}
+  .sheet-foot{padding-top:8px}
+}
 
-/* mapa real (MapLibre): se carga aparte; si falla, queda el mapa ilustrado de arriba */
-.maploading[hidden]{display:none}
-.maploading{display:grid;place-items:center;height:clamp(320px,50svh,640px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--map-bg);color:var(--text-dim);font-size:14px;opacity:0;animation:fade .3s linear .4s forwards}
-.mapreal{position:relative;border:1px solid var(--line);border-radius:var(--r-md);background:var(--map-bg);overflow:hidden;box-shadow:0 30px 60px -34px var(--shadow);isolation:isolate}
-.maplib{height:clamp(420px,68svh,640px);width:100%;background:var(--m-land)}
-.mapreal.picking{border-color:var(--amber-lo);box-shadow:0 0 0 1px var(--amber-lo),0 30px 60px -34px var(--shadow)}
+/* mapa real (MapLibre): se carga aparte; la escena ilustrada se ve mientras tanto y queda de respaldo */
+.mapreal{position:absolute;inset:0;opacity:0;pointer-events:none;isolation:isolate;transition:opacity .8s var(--ease)}
+.mapreal[hidden]{display:none}
+.mapstage.real .mapreal{opacity:1;pointer-events:auto}
+.mapreal .maplib{position:absolute;inset:0;width:100%;height:100%;background:var(--m-land)} /* MapLibre trae su CSS despues: la especificidad evita que lo pise */
 .mapreal.picking .maplibregl-canvas{cursor:crosshair}
 .mapreal.picking .hk,.mapreal.picking .hkc{cursor:not-allowed}
-.mapvig2{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 85% 80% at 50% 50%,transparent 62%,var(--vig))}
+.mapvig2{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 95% 90% at 50% 48%,transparent 64%,var(--vig-soft))}
 .mapreal .tip{z-index:3}
-.pickbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:12px;padding:12px 14px;background:var(--surface);border-left:2px solid var(--amber);border-radius:var(--r-sm)}
-.pickbar[hidden]{display:none}
-.pickbar p{flex:1 1 260px;color:var(--amber-hi);margin:0}
-.pickbar p:focus{outline:none}
-.pickbar .btn{min-height:44px;padding:8px 14px}
-.mapwarn{color:var(--warn)}
-.mapwarn[hidden],.mapnote [hidden]{display:none}
-.foot-osm{margin-top:16px;font-size:14px;color:var(--text-dim)}
-.foot-osm[hidden]{display:none}
 /* marcadores HTML: la raiz la mueve MapLibre (transform); el movimiento va en los hijos */
-.hk{position:absolute;top:0;left:0;display:block;width:54px;height:54px;padding:0;margin:0;border:0;background:none;cursor:pointer;color:inherit;transition:opacity .15s var(--ease)}
+.hk{position:absolute;top:0;left:0;display:block;width:72px;height:72px;padding:0;margin:0;border:0;background:none;cursor:pointer;color:inherit;transition:opacity .15s var(--ease)}
 .hk:focus{outline:none}
+/* halo: la luz de la vela ilumina el suelo que la rodea */
+.hk::before{content:"";position:absolute;left:-39px;bottom:-12px;width:150px;height:92px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--halo-1),var(--halo-2) 55%,transparent)}
+.hk.sel::before{left:-64px;bottom:-26px;width:200px;height:124px;background:radial-gradient(closest-side,var(--halo-sel),var(--halo-2) 58%,transparent)}
 .hk.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .15s var(--ease),visibility 0s .15s}
-.hk .fig{position:absolute;left:0;top:0;width:54px;height:54px;overflow:visible;transform-origin:50% 100%;transition:transform .16s var(--ease)}
-@media(hover:hover) and (pointer:fine){.hk:hover .fig{transform:scale(1.14)}}
+.hk .fig{position:absolute;left:0;top:0;width:72px;height:72px;overflow:visible;transform-origin:50% 100%;transition:transform .16s var(--ease);filter:drop-shadow(0 3px 5px var(--shadow))}
+@media(hover:hover) and (pointer:fine){.hk:hover .fig{transform:scale(1.12)}}
 .hk:active .fig{transform:scale(.94);transition-duration:.1s}
-.hk .rg{position:absolute;left:-3px;top:42px;width:60px;height:16px;overflow:visible}
+.hk .rg{position:absolute;left:-4px;top:56px;width:80px;height:21px;overflow:visible}
 .hk .ring{opacity:0;transition:opacity .15s var(--ease);fill:none;stroke:var(--amber-hi);stroke-width:1.6}
 .hk.sel .ring{opacity:1}
 .hk:focus-visible .ring{opacity:1;stroke:var(--focus);stroke-width:2.6}
 .hk.nuevo .ring{opacity:1;stroke-dasharray:4 3}
 .hk:not(.sel) .flame,.hk:not(.sel) .core,.hk:not(.sel) .glow{animation:none}
-.hkc{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--surface-2),var(--surface));border:1px solid var(--amber-lo);color:var(--amber-hi);font:500 19px/1 var(--font-head);font-variant-numeric:lining-nums tabular-nums;cursor:pointer;box-shadow:0 0 0 5px var(--amber-a1),0 0 24px 4px var(--amber-a2);transition:opacity .15s var(--ease)}
-.hkc>span{display:block;transition:transform .16s var(--ease)}
+/* agrupacion: una vela sobre un numero */
+.hkc{position:relative;display:grid;place-items:center;width:50px;height:50px;padding:0;border-radius:50%;background:radial-gradient(circle at 50% 36%,var(--clu-a),var(--clu-b) 74%);border:1.5px solid var(--amber-lo);color:var(--amber-hi);font:500 21px/1 var(--font-head);font-variant-numeric:lining-nums tabular-nums;cursor:pointer;box-shadow:0 0 0 7px var(--amber-a1),0 0 38px 10px var(--amber-a2),0 6px 14px -4px var(--shadow);transition:opacity .15s var(--ease)}
+.hkc>span{display:block;margin-top:5px;transition:transform .16s var(--ease)}
+.hkc .cf{position:absolute;left:50%;top:-15px;width:12px;height:18px;margin-left:-6px;overflow:visible;pointer-events:none}
 .hkc:focus{outline:none}
-.hkc:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.hkc.sel{border-color:var(--amber-hi);box-shadow:0 0 0 2px var(--amber-hi),0 0 24px 4px var(--amber-a2)}
+.hkc:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.hkc.sel{border-color:var(--amber-hi);box-shadow:0 0 0 2px var(--amber-hi),0 0 0 8px var(--amber-a1),0 0 38px 10px var(--amber-a2)}
 .hkc:active>span{transform:scale(.92)}
 .hkc.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .15s var(--ease),visibility 0s .15s}
-.maplib.boot .hk .fig{animation:lit .3s var(--ease) both;animation-delay:calc(var(--n,0)*55ms + 200ms)}
-.cem{display:flex;align-items:center;gap:6px;pointer-events:none;color:var(--text-faint);opacity:0;transition:opacity .2s var(--ease)}
+.maplib.boot .hk .fig{animation:lit .45s var(--ease) both;animation-delay:calc(min(var(--n,0),16)*70ms + 260ms)}
+.maplib.boot .hk::before{animation:fade .9s var(--ease) both;animation-delay:calc(min(var(--n,0),16)*70ms + 260ms)}
+.cem{display:flex;align-items:center;gap:6px;pointer-events:none;color:var(--text-dim);opacity:0;transition:opacity .2s var(--ease)}
 .cem.on{opacity:1}
 .cem svg{flex:none;width:18px;height:18px}
-.cem span{font:italic 400 14px var(--font-head);color:var(--text-dim);text-shadow:0 0 4px var(--bg),0 0 8px var(--bg);white-space:nowrap}
+.cem span{font:italic 400 15px var(--font-head);color:var(--text);text-shadow:0 0 4px var(--bg),0 0 8px var(--bg);white-space:nowrap}
 .ghostpin{pointer-events:none;width:28px;height:28px;border:1.6px dashed var(--amber-hi);border-radius:50%;background:var(--amber-a1)}
 /* controles y atribucion de MapLibre con el estilo del sitio */
-.mapreal .maplibregl-ctrl-group{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:none}
-.mapreal .maplibregl-ctrl-group button{background:transparent;width:36px;height:36px}
-.mapreal .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)}
+.mapreal .maplibregl-ctrl-bottom-right{right:var(--dw,0px);transition:right .45s var(--ease-drawer)}
+@media(max-width:899px){.mapreal .maplibregl-ctrl-bottom-right{bottom:var(--peek)}}
+.mapreal .maplibregl-ctrl-group{background:var(--mat);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--mat-line);border-radius:12px;box-shadow:0 10px 24px -14px var(--shadow);overflow:hidden}
+.mapreal .maplibregl-ctrl-group button{background:transparent;width:38px;height:38px}
+.mapreal .maplibregl-ctrl-group button+button{border-top:1px solid var(--mat-line)}
 .mapreal .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(.88) sepia(.3)}
 .mapreal .maplibregl-ctrl-group button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;box-shadow:none}
-@media(hover:hover) and (pointer:fine){.mapreal .maplibregl-ctrl-group button:hover{background:var(--surface)}}
+@media(hover:hover) and (pointer:fine){.mapreal .maplibregl-ctrl-group button:hover{background:var(--amber-a1)}}
 @media(pointer:coarse){.mapreal .maplibregl-ctrl-group button{width:44px;height:44px}}
 .mapreal .maplibregl-ctrl-attrib{background:var(--m-halo);color:var(--text-dim);font:400 11px/1.4 var(--font-body);padding:1px 6px;border-radius:var(--r-sm) 0 0 0}
 .mapreal .maplibregl-ctrl-attrib a{color:var(--amber-hi);text-decoration:underline;text-underline-offset:2px}
 .mapreal .maplibregl-ctrl-bottom-right{max-width:100%}
 .maplibregl-canvas:focus-visible,.maplibregl-canvas-container:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.mapreal .maplibregl-cooperative-gesture-screen{font-family:var(--font-body)}
-@media(max-width:752px){.maplib{height:clamp(320px,52svh,480px)}}
 
 /* escena nocturna compartida: cielo, viñeta y grano */
-.scene{position:relative;background:linear-gradient(to bottom,var(--sky-top),var(--sky-low) 82%,var(--stage));border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden}
+.scene{position:relative;background:linear-gradient(to bottom,var(--sky-top),var(--sky-low) 82%,var(--stage));border:1px solid var(--mat-line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -34px var(--shadow)}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 62%,transparent 50%,var(--vig))}
 
 /* ficha */
@@ -315,7 +387,7 @@ main:focus{outline:none}
 .tools .btn{min-height:44px;padding:6px 12px;font-size:15px}
 .tools[hidden]{display:none}
 .hint{color:var(--text-dim);font-size:14px}
-.panel{display:flex;flex-direction:column;gap:24px;min-width:0}
+.panel{display:flex;flex-direction:column;gap:30px;min-width:0}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend,.lbl{font:500 19px/1.2 var(--font-head);padding:0;margin-bottom:10px;display:block}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -370,6 +442,8 @@ body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
 .foot h2{font:500 18px/1.2 var(--font-head);margin-bottom:8px}
 .foot p{max-width:42ch}
+.protonote{margin-top:20px;max-width:62ch}
+html.vmapa .foot{display:none}
 .motto{margin-top:32px;font:italic 400 clamp(19px,2.2vw,22px)/1.4 var(--font-head);color:var(--text)}
 
 /* piezas y movimiento */
@@ -411,51 +485,65 @@ body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
 
 @media(max-width:960px){
-  .map-grid{grid-template-columns:minmax(0,1fr)}
   .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
   .ed{grid-template-columns:minmax(0,1fr) 320px;gap:24px}
   .cat{grid-template-columns:repeat(3,minmax(0,1fr))}
   .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(min-width:700px) and (max-width:960px){.strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:24px 10px}.strip figcaption{font-size:14px}}
-@media(max-width:752px){
-  /* el mapa se desliza por dentro; los bordes se desvanecen */
-  .mapwrap{-webkit-mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
-}
+@media(max-width:759px){.c-long{display:none}.c-short{display:inline}.chip{padding:3px 8px}}
 @media(max-width:699px){
   .ficha{grid-template-columns:minmax(0,1fr)}
   .ed{display:block}
   .panel{margin-top:16px}
   .foot-cols{grid-template-columns:minmax(0,1fr)}
+  .n-long{display:none}.n-short{display:inline}
+  .nav a{padding:0 11px}
 }
-/* movil: el escenario queda fijo arriba mientras se completa el formulario */
+/* movil: el escenario queda fijo bajo la cabecera mientras se completa el formulario */
 @media(max-width:699px) and (min-height:501px){
-  .stage-col{position:sticky;top:0;z-index:5;gap:8px;background:var(--bg);margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:max(8px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));box-shadow:0 14px 14px -14px var(--shadow)}
+  .stage-col{position:sticky;top:var(--hh);z-index:5;gap:8px;background:var(--bg);margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));box-shadow:0 14px 14px -14px var(--shadow)}
   .stage svg{max-height:34svh}
   .tools{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   .tools::-webkit-scrollbar{display:none}
   .tools .btn{flex:none;white-space:nowrap}
   .ed .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .panel input,.panel select,.panel textarea{scroll-margin-top:calc(34svh + 72px)}
+  .panel input,.panel select,.panel textarea{scroll-margin-top:calc(34svh + var(--hh) + 72px)}
 }
 @media(max-width:520px){
-  .brand .tagline{display:none}
-  .top{gap:10px}
-  .nav{flex:1 1 100%;flex-wrap:nowrap;gap:0}
-  .nav a{flex:1;justify-content:center;text-align:center;padding:10px 4px;font-size:14px;white-space:nowrap}
   .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat{grid-template-columns:repeat(3,minmax(0,1fr))}
   .row2{grid-template-columns:1fr}
   .counts div{padding-right:20px}.counts div+div{padding-left:20px}
   .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+@media(max-width:419px){.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* horizontal con poca altura: ficha y editor en dos columnas */
+@media(max-width:559px){.intro .lead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media(max-height:500px) and (orientation:landscape){
   .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
   .ed{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}
   .panel{margin-top:0}
   .art svg,.stage svg{max-height:84svh}
-  .view{padding:16px 0 32px}
+  .view{padding:calc(var(--hh) + 16px) 0 32px}
+  .intro .lead{display:none}
+}
+/* primera entrada: el mapa aparece, las velas se encienden de a una y el panel llega al final */
+.mapstage.enter .intro{animation:introin .8s var(--ease) .12s both}
+@keyframes introin{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(min-width:900px){
+  .mapstage.enter.dopen .sheet{animation:panelin .6s var(--ease-drawer) .8s both}
+  .mapstage.enter .cardhost{animation:cardhostin .55s var(--ease) .9s both}
+}
+@keyframes panelin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes cardhostin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(pointer:coarse){
+  .sheet,.fcard,.pill,.okmsg,.pickbar,.dtoggle,.loadnote,.mapreal .maplibregl-ctrl-group{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .sheet{background:var(--mat-solid)}
+  .hk:not(.sel)::before{left:-20px;bottom:-8px;width:112px;height:68px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .top,.fcard,.sheet,.pill,.okmsg,.pickbar,.dtoggle,.loadnote,.mapreal .maplibregl-ctrl-group{background:var(--mat-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media(prefers-reduced-motion:reduce){
   /* suave, no cero: llamas, bruma y estrellas quietas; las entradas quedan en un fundido corto */
@@ -468,9 +556,15 @@ body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
   .hk,.hkc,.hk .fig,.hk .ring,.cem{transition:none}
   .hk.gone,.hkc.gone{transition:none}
   .hk:hover .fig,.hk:active .fig,.hkc:active>span{transform:none}
-  .maploading{animation:fade .2s linear .2s forwards}
-  .maplib.boot .hk .fig{animation:fade .2s linear both;animation-delay:0s}
-  .btn:active,.mk:active .fig,.cat button:active,.opt input:active+.face,.sw input:active+span{transform:none}
+  .mapreal,.mapwrap,.mapreal .maplibregl-ctrl-bottom-right{transition:opacity .25s linear}
+  .mapstage.real .mapwrap{transform:none}
+  .loadnote{animation:fade .2s linear .2s forwards}
+  .maplib.boot .hk .fig,.maplib.boot .hk::before{animation:fade .2s linear both;animation-delay:0s}
+  .mapstage.enter .intro,.mapstage.enter .cardhost,.mapstage.enter.dopen .sheet{animation:fade .2s linear both;animation-delay:0s}
+  .fcard.swap .thumb,.fcard.swap .fc-t{animation:fade .2s linear both;animation-delay:0s}
+  .sheet{transition:none !important}
+  .mapreal .maplibregl-ctrl-bottom-right{transition:none !important}
+  .btn:active,.mk:active .fig,.cat button:active,.opt input:active+.face,.sw input:active+span,.dtoggle:active{transform:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -486,60 +580,71 @@ body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 
 <div class="outer"><div class="wrap">
   <a class="skip" href="#main" id="skip">Saltar al contenido</a>
-  <div class="proto" role="note"><strong>Prototipo.</strong> Todo lo que ves es de ejemplo: nombres y fechas inventados, salvo Romualdito (animita histórica pública). No se guarda ni se publica nada.</div>
   <header class="top">
-    <div class="brand">
-      <svg viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="12" r="12" fill="url(#g-glow)"/><g class="flame"><path d="M15 2C20 9 20 14 15 18C10 14 10 9 15 2Z" fill="var(--flame)"/><path d="M15 9C17 12 17 14.500 15 17C13 14.500 13 12 15 9Z" fill="var(--flame-core)"/></g><path d="M11 20H19L19.500 41H10.500Z" fill="var(--wax)" stroke="var(--ink)" stroke-width="1.200" stroke-linejoin="round"/></svg>
-      <div>
-        <h1>Animitas</h1>
-        <p class="tagline">Un lugar para recordar a quienes ya no están, en el mapa de la ciudad.</p>
+    <div class="hin">
+      <div class="brandrow">
+        <div class="brand">
+          <svg viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="12" r="12" fill="url(#g-glow)"/><g class="flame"><path d="M15 2C20 9 20 14 15 18C10 14 10 9 15 2Z" fill="var(--flame)"/><path d="M15 9C17 12 17 14.500 15 17C13 14.500 13 12 15 9Z" fill="var(--flame-core)"/></g><path d="M11 20H19L19.500 41H10.500Z" fill="var(--wax)" stroke="var(--ink)" stroke-width="1.200" stroke-linejoin="round"/></svg>
+          <h1 title="Un lugar para recordar a quienes ya no están, en el mapa de la ciudad.">Animitas</h1>
+        </div>
+        <span class="chip" title="Todo lo que ves es de ejemplo: nombres y fechas inventados, salvo Romualdito. No se guarda ni se publica nada."><span class="c-long">Prototipo · ejemplos ficticios</span><span class="c-short">Prototipo</span></span>
       </div>
+      <nav class="nav" aria-label="Secciones">
+        <a id="nav-mapa" href="#mapa">Mapa</a>
+        <a id="nav-animita" href="#animita"><span class="n-long">Una animita</span><span class="n-short">Animita</span></a>
+        <a id="nav-construir" href="#construir"><span class="n-long">Construir la tuya</span><span class="n-short">Construir</span></a>
+      </nav>
     </div>
-    <nav class="nav" aria-label="Secciones">
-      <a id="nav-mapa" href="#mapa">Mapa</a>
-      <a id="nav-animita" href="#animita">Una animita</a>
-      <a id="nav-construir" href="#construir">Construir la tuya</a>
-    </nav>
   </header>
 
   <main id="main" tabindex="-1">
-  <!-- 1. MAPA -->
+  <!-- 1. MAPA: pantalla completa; la tarjeta flota y la lista vive en un cajon (escritorio) o una hoja arrastrable (celular) -->
   <section class="view" id="view-mapa" aria-labelledby="h-mapa">
-    <h2 id="h-mapa" tabindex="-1">Santiago de noche</h2>
-    <p class="lead">Cada luz es una animita. Elige una para saber a quién recuerda.</p>
-    <p class="okmsg" id="map-ok" role="status"></p>
-    <div class="map-grid">
-      <div>
+    <div class="mapstage" id="mapstage">
+      <div class="topzone">
+        <div class="intro">
+          <h2 id="h-mapa" tabindex="-1">Santiago de noche</h2>
+          <p class="lead">Cada luz es una animita. Elige una para saber a quién recuerda.</p>
+        </div>
+        <p class="okmsg" id="map-ok" role="status"></p>
         <div class="pickbar" id="pickbar" hidden>
           <p id="pick-msg" tabindex="-1">Toca el lugar donde quieres dejarla. Se mostrará aproximada, a unos 100 m.</p>
           <button class="btn" id="pick-centro" type="button">Dejarla en el centro del mapa</button>
           <button class="btn" id="pick-cancel" type="button">Cancelar</button>
         </div>
-        <div class="maploading" id="maploading" role="status">Cargando el mapa…</div>
-        <div class="mapreal" id="mapreal" hidden>
-          <div class="maplib" id="maplib" role="group" aria-label="Mapa de Santiago con animitas de ejemplo"></div>
-          <div class="mapvig2" aria-hidden="true"></div>
-          <div class="tip" id="tip2" role="presentation"></div>
-        </div>
-        <div class="mapwrap" id="mapwrap" tabindex="-1" hidden>
-          <div class="mapin" id="mapin">
-            <svg id="mapsvg" viewBox="0 0 1000 640" role="group" aria-label="Mapa ilustrado de Santiago con animitas de ejemplo"></svg>
-            <div class="fogd f1" aria-hidden="true"></div><div class="fogd f2" aria-hidden="true"></div>
-            <div class="mapvig"></div>
-            <div class="tip" id="tip" role="presentation"></div>
-          </div>
-        </div>
-        <div class="mapnote">
-          <span id="note-fb" hidden>Prototipo: el mapa real viene en la siguiente etapa.</span>
-          <span class="swipe-hint">Desliza el mapa para ver más, o elige en la lista.</span>
-          <span id="note-real" hidden>Mueve el mapa (en el celular, con dos dedos) y acércalo con + y −, o elige una animita en la lista.</span>
-          <span class="mapwarn" id="map-net" role="status" hidden>Parte del mapa no cargó. Las animitas siguen en la lista.</span>
+        <p class="pill" id="note-fb" hidden>Prototipo: el mapa real viene en la siguiente etapa. Desliza el mapa para ver más.</p>
+        <p class="pill mapwarn" id="map-net" role="status" hidden>Parte del mapa no cargó. Las animitas siguen en la lista.</p>
+        <p class="sr" id="note-real" hidden>Mueve el mapa y acércalo con + y −, o elige una animita en la lista.</p>
+      </div>
+      <div class="mapwrap" id="mapwrap" tabindex="-1" hidden>
+        <div class="mapin" id="mapin">
+          <svg id="mapsvg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Mapa ilustrado de Santiago con animitas de ejemplo"></svg>
+          <div class="fogd f1" aria-hidden="true"></div><div class="fogd f2" aria-hidden="true"></div>
+          <div class="mapvig"></div>
+          <div class="tip" id="tip" role="presentation"></div>
         </div>
       </div>
-      <aside class="side" aria-label="Animita elegida y lista">
-        <div class="card sel-card" id="selcard" aria-live="polite" aria-atomic="true"></div>
-        <ul class="alist" id="alist" aria-label="Animitas de ejemplo"></ul>
-        <p class="privacy-line">La ubicación se muestra aproximada. Nunca se publica una dirección.</p>
+      <div class="mapreal" id="mapreal" hidden>
+        <div class="maplib" id="maplib" role="group" aria-label="Mapa de Santiago con animitas de ejemplo"></div>
+        <div class="mapvig2" aria-hidden="true"></div>
+        <div class="tip" id="tip2" role="presentation"></div>
+      </div>
+      <div class="loadnote" id="maploading" role="status"><svg viewBox="0 0 30 44" aria-hidden="true"><g class="flame"><path d="M15 2C20 9 20 14 15 18C10 14 10 9 15 2Z" fill="var(--flame)"/><path d="M15 9C17 12 17 14.500 15 17C13 14.500 13 12 15 9Z" fill="var(--flame-core)"/></g></svg>Encendiendo las luces de Santiago…</div>
+      <div class="cardhost" id="cardhost"></div>
+      <button class="dtoggle" id="dtoggle" type="button" aria-controls="sheet" aria-expanded="true">Ver la lista</button>
+      <aside class="sheet" id="sheet" data-state="peek" aria-label="Animita elegida y lista">
+        <button class="grab" id="grab" type="button" aria-controls="sheetlist" aria-expanded="false"><span class="bar" aria-hidden="true"></span><span id="gtxt">Ver la lista</span></button>
+        <div class="sheet-card" id="sheetcard"><div class="fcard" id="selcard" aria-live="polite" aria-atomic="true"></div></div>
+        <div class="sheet-list" id="sheetlist">
+          <div class="sh-h"><h3>Animitas</h3><span class="cnt" id="alist-n"></span><button class="btn xbtn" id="dclose" type="button" aria-label="Cerrar la lista"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></div>
+          <ul class="alist" id="alist" aria-label="Animitas de ejemplo"></ul>
+          <div class="sheet-foot">
+            <p class="privacy-line">Ubicación aproximada: nunca se publica una dirección.</p>
+            <p class="privacy-line">Prototipo: todo es de ejemplo, salvo Romualdito.</p>
+            <details class="about"><summary>Cómo cuidamos y contacto</summary><p>Las fotos se revisan antes de publicarse. No hay comentarios libres, ni publicidad, ni direcciones de casas. Cada animita se puede reportar. Contacto próximamente: ahí podrás pedir que retiremos algo.</p></details>
+            <p class="foot-osm" id="foot-osm" hidden>El mapa usa OpenStreetMap a través de OpenFreeMap.</p>
+          </div>
+        </div>
       </aside>
     </div>
   </section>
@@ -665,7 +770,7 @@ body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
       <section><h2>Cómo cuidamos</h2><p>Las fotos se revisan antes de publicarse. No hay comentarios libres, ni publicidad, ni direcciones de casas. Cada animita se puede reportar.</p></section>
       <section><h2>Contacto</h2><p>Contacto próximamente. Ahí podrás escribirnos para pedir que retiremos algo.</p></section>
     </div>
-    <p class="foot-osm" id="foot-osm" hidden>El mapa usa OpenStreetMap a través de OpenFreeMap.</p>
+    <p class="protonote">Prototipo: todo lo que ves es de ejemplo. Nombres y fechas inventados, salvo Romualdito (animita histórica pública). No se guarda ni se publica nada.</p>
     <p class="motto">Una luz encendida es una forma de decir: aquí te recordamos.</p>
   </footer>
 </div></div>
@@ -1014,14 +1119,21 @@ function paintComunas(){
   document.querySelectorAll('.cl').forEach(function(t){t.classList.toggle('sel',t.dataset.c===cm)});
 }
 function renderMarkers(){if(svgOn)svgMarkers();Real.refresh()}
+let cardId=null;
 function renderCard(){
-  const a=byId(S.sel),d=a.design;
-  $('selcard').innerHTML='<svg viewBox="0 0 300 300" aria-hidden="true">'+animitaInner(d,{mini:true})+'</svg>'
-   +'<h3>'+esc(a.name)+'</h3><p class="small">'+esc(a.comuna)+', ubicación aproximada</p><p><span class="tag">'+tagOf(a)+'</span></p>'
+  const a=byId(S.sel),d=a.design,c=$('selcard');
+  c.innerHTML='<svg class="thumb" viewBox="0 0 300 300" aria-hidden="true">'+animitaInner(d,{mini:true})+'</svg>'
+   +'<div class="fc-t"><h3>'+esc(a.name)+'</h3><p class="small">'+esc(a.comuna)+', ubicación aproximada</p><p class="tagp"><span class="tag">'+tagOf(a)+'</span></p></div>'
    +'<a class="btn btn-p" id="btn-abrir" href="#animita">Abrir ficha</a>';
+  /* un fundido corto solo cuando cambia la animita (no en cada redibujo) */
+  if(cardId!==null&&cardId!==a.id){c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap')}
+  cardId=a.id;
+  Sheet.refresh();
 }
 function renderSide(){
   renderCard();
+  $('alist-n').textContent=S.animitas.length+(S.animitas.length===1?' animita':' animitas');
+  Sheet.label();
   $('alist').innerHTML=S.animitas.map(function(x){return '<li><button type="button" data-id="'+esc(x.id)+'"'+(x.id===S.sel?' aria-current="true"':'')+'><b>'+esc(x.name)+'</b><span>'+esc(x.comuna)+(x.nueva?', nueva':'')+'</span></button></li>'}).join('');
 }
 /* elegir mueve las marcas en los nodos existentes: no se recrea la lista (conserva foco y scroll) */
@@ -1032,14 +1144,25 @@ function select(id,center){
   renderCard();if(svgOn)paintComunas();Real.sync(center);
 }
 let booted=false,svgOn=false;
-function bootMap(){if(booted||!svgOn)return;booted=true;const sv=$('mapsvg');sv.classList.add('boot');setTimeout(function(){sv.classList.remove('boot')},160+(S.animitas.length-1)*55+700+120)}
+function bootMap(){if(booted||!svgOn)return;booted=true;const sv=$('mapsvg');sv.classList.add('boot');setTimeout(function(){sv.classList.remove('boot')},220+Math.min(S.animitas.length-1,16)*70+900+120)}
+/* la escena ilustrada se ve de inmediato: es la pantalla de carga y, si el mapa real falla, el respaldo */
+function ensureScene(){
+  if(Real.ready)return;
+  if(!svgOn)initMap();
+  const w=$('mapwrap');w.hidden=false;
+  if(!ensureScene.c){ensureScene.c=1;w.scrollLeft=Math.max(0,(w.scrollWidth-w.clientWidth)/2)}
+  bootMap();
+}
+let sceneBound=false;
 function initMap(){
   svgOn=true;
   $('mapsvg').innerHTML=mapBase();
   svgMarkers();
+  if(sceneBound)return;sceneBound=true;
   const tip=$('tip'),svg=$('mapsvg');
-  function showTip(m){const a=byId(m.dataset.id);tip.innerHTML='<b>'+esc(a.name)+'</b><span>'+esc(a.comuna)+'</span>';
-    tip.style.left=clamp(a.mx/10,16,84)+'%';tip.style.top=((a.my-40)/6.4)+'%';tip.classList.add('on')}
+  /* con el recorte (slice) la posicion en pantalla sale del propio marcador, no de un porcentaje */
+  function showTip(m){const a=byId(m.dataset.id),r=m.getBoundingClientRect(),b=$('mapin').getBoundingClientRect();tip.innerHTML='<b>'+esc(a.name)+'</b><span>'+esc(a.comuna)+'</span>';
+    tip.style.left=clamp(r.left-b.left+r.width/2,90,Math.max(90,b.width-90))+'px';tip.style.top=Math.max(80,r.top-b.top-6)+'px';tip.classList.add('on')}
   svg.addEventListener('pointerover',function(e){const m=e.target.closest('.mk');if(m&&e.pointerType!=='touch')showTip(m)});
   svg.addEventListener('pointerout',function(e){const m=e.target.closest('.mk');if(!m)return;const n=e.relatedTarget&&e.relatedTarget.closest?e.relatedTarget.closest('.mk'):null;if(n!==m)tip.classList.remove('on')});
   svg.addEventListener('focusin',function(e){const m=e.target.closest('.mk');if(m)showTip(m)});
@@ -1049,8 +1172,152 @@ function initMap(){
 }
 function initSide(){
   renderSide();
-  $('alist').addEventListener('click',function(e){const b=e.target.closest('button');if(b)select(b.dataset.id,true)});
+  $('alist').addEventListener('click',function(e){
+    const b=e.target.closest('button');if(!b)return;
+    select(b.dataset.id,true);
+    /* en celular, elegir cierra la hoja para ver la luz en el mapa; el foco pasa al tirador */
+    if(!Sheet.desk()){Sheet.set('peek');$('grab').focus({preventScroll:true})}
+  });
 }
+
+/* ---------- LISTA: cajon (escritorio) u hoja arrastrable (celular) ---------- */
+/* Celular: la hoja sigue al dedo 1:1; al soltar, un resorte con la velocidad de salida la lleva al punto
+   (abierta, a la mitad, asomada) mas cercano a donde iria con su inercia. Se puede agarrar en pleno vuelo.
+   La lista solo se desplaza con la hoja abierta del todo: asi no hay scroll atrapado. */
+const mqD=window.matchMedia('(min-width:900px)');
+const Sheet=(function(){
+  const el=$('sheet'),grab=$('grab'),lst=$('sheetlist'),stage=$('mapstage'),gt=$('gtxt'),dt=$('dtoggle');
+  const Y={full:0,half:0,peek:0},NEXT={peek:'half',half:'full',full:'peek'};
+  let state='peek',H=0,peekH=156,y=0,tgt=0,raf=0,drag=null,lastDrag=0,dOpen=true,entered=false;
+  const reduceM=function(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
+  const desk=function(){return mqD.matches};
+  function measure(){
+    if(desk()||!el.offsetHeight)return false;
+    H=el.offsetHeight;peekH=Math.min(H-24,lst.offsetTop||156);
+    Y.full=0;Y.peek=Math.max(0,H-peekH);
+    Y.half=Math.round(Math.min(Y.peek-70,H*.42));if(Y.half<40)Y.half=Math.max(20,Math.round(Y.peek*.5));
+    stage.style.setProperty('--peek',peekH+'px');
+    return true;
+  }
+  function apply(v){y=v;el.style.transform='translate3d(0,'+v.toFixed(1)+'px,0)'}
+  /* resorte semi-implicito: parte de la posicion y velocidad actuales (no del destino) */
+  function go(target,v0){
+    cancelAnimationFrame(raf);raf=0;tgt=target;
+    if(reduceM()||Math.abs(target-y)<.5){apply(target);return}
+    const w=2*Math.PI/.38,k=w*w,z=Math.abs(v0)>300?.82:1,c=2*z*w;
+    let pos=y,v=v0||0,last=performance.now();
+    (function step(now){
+      const dt=Math.min(.032,Math.max(.001,(now-last)/1000));last=now;
+      for(let i=0;i<3;i++){const h=dt/3;v+=(-k*(pos-target)-c*v)*h;pos+=v*h}
+      apply(pos);
+      if(Math.abs(pos-target)<.6&&Math.abs(v)<30){apply(target);raf=0;return}
+      raf=requestAnimationFrame(step);
+    })(last);
+  }
+  function label(){
+    const open=state!=='peek'&&!desk();
+    gt.textContent=open?'Ocultar la lista':'Ver la lista · '+S.animitas.length+(S.animitas.length===1?' animita':' animitas');
+    dt.textContent='Ver la lista · '+S.animitas.length;
+    grab.setAttribute('aria-expanded',String(open));
+  }
+  function set(s,o){
+    o=o||{};state=s;el.dataset.state=desk()?'desk':s;stage.classList.toggle('sheetopen',!desk()&&s!=='peek');
+    lst.inert=!desk()&&s==='peek';
+    label();
+    if(desk())return;
+    measure();
+    if(o.instant)apply(Y[s]);else go(Y[s],o.v||0);
+  }
+  function refresh(){ /* cambio el alto de la tarjeta (nombre largo): la hoja asomada se reacomoda */
+    if(desk()||!el.offsetHeight||drag)return;
+    if(measure()&&!raf)apply(Y[state]);
+  }
+  /* escritorio: el cajon se abre y se cierra */
+  function drawer(open,focus){
+    dOpen=open;stage.classList.toggle('dopen',open);el.inert=!open;
+    dt.setAttribute('aria-expanded',String(open));
+    try{Real.repad()}catch(_){} /* el centro util cambia al abrir o cerrar el cajon */
+    if(focus)(open?$('dclose'):dt).focus({preventScroll:true});
+  }
+  function sync(){
+    cancelAnimationFrame(raf);raf=0;
+    if(desk()){stage.classList.remove('sheetopen');el.style.transform='';el.dataset.state='desk';lst.inert=false;stage.style.removeProperty('--peek');drawer(dOpen)}
+    else{el.inert=false;stage.classList.remove('dopen');set(state,{instant:true})}
+    label();
+  }
+  /* resistencia en los bordes en lugar de un tope duro */
+  function rb(v){
+    const lo=Y.full,hi=Y.peek;
+    if(v<lo){const o=lo-v;return lo-(o*120*.55)/(120+.55*o)}
+    if(v>hi){const o=v-hi;return hi+(o*120*.55)/(120+.55*o)}
+    return v;
+  }
+  el.addEventListener('pointerdown',function(e){
+    if(desk()||drag||(e.pointerType==='mouse'&&e.button!==0))return;
+    if(state==='full'&&e.target.closest('.alist'))return; /* la lista abierta se desplaza sola */
+    const caught=!!raf&&Math.abs(y-tgt)>6; /* agarrarla en pleno vuelo; si ya casi llego, es un toque normal */
+    cancelAnimationFrame(raf);raf=0;if(!caught&&y!==tgt)apply(tgt);
+    drag={id:e.pointerId,sy:e.clientY,y0:y,moved:caught,s:[[performance.now(),e.clientY]]};
+    if(caught){try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dragging')}
+  });
+  el.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    if(!drag.moved){
+      if(Math.abs(e.clientY-drag.sy)<6)return; /* histeresis: aun puede ser un toque */
+      drag.moved=true;drag.sy=e.clientY;drag.y0=y;
+      try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dragging');
+    }
+    const t=performance.now();drag.s.push([t,e.clientY]);while(drag.s.length>2&&t-drag.s[0][0]>100)drag.s.shift();
+    apply(rb(drag.y0+e.clientY-drag.sy));
+  });
+  function end(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    const d=drag;drag=null;el.classList.remove('dragging');
+    if(!d.moved)return;
+    lastDrag=performance.now();
+    let v=0;const a=d.s[0],b=d.s[d.s.length-1];if(b[0]>a[0])v=(b[1]-a[1])/(b[0]-a[0])*1000; /* px/s */
+    if(e.type==='pointercancel')v=0;
+    /* proyeccion de inercia (como el scroll): a donde llegaria si siguiera */
+    const proj=y+v/1000*.99/(1-.99);
+    let best='peek',bd=1e9;['full','half','peek'].forEach(function(n){const dd=Math.abs(Y[n]-proj);if(dd<bd){bd=dd;best=n}});
+    set(best,{v:v});
+  }
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('click',function(e){if(performance.now()-lastDrag<80){e.preventDefault();e.stopPropagation()}},true); /* un arrastre no es un toque */
+  grab.addEventListener('click',function(){set(NEXT[state])});
+  grab.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'){e.preventDefault();set(state==='peek'?'half':'full')}
+    else if(e.key==='ArrowDown'){e.preventDefault();set(state==='full'?'half':'peek')}
+  });
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!desk()&&state!=='peek'){e.stopPropagation();set('peek');grab.focus({preventScroll:true})}
+  });
+  lst.addEventListener('focusin',function(){if(!desk()&&state!=='full')set('full')});
+  dt.addEventListener('click',function(){drawer(true,true)});
+  $('dclose').addEventListener('click',function(){drawer(false,true)});
+  mqD.addEventListener('change',sync);
+  window.addEventListener('resize',function(){if(!desk()&&measure()&&!drag&&!raf)apply(Y[state])});
+  /* primera entrada: la hoja llega desde abajo al final, cuando el mapa ya esta encendido */
+  function show(){
+    if(!entered){
+      entered=true;
+      if(desk()){sync();drawer(window.innerWidth>=1024);stage.classList.add('enter');setTimeout(function(){stage.classList.remove('enter')},2300)}
+      else{
+        sync();
+        if(measure()){
+          if(reduceM())apply(Y.peek);
+          else{apply(H+16);setTimeout(function(){if(!drag&&!raf)go(Y[state],0)},750)}
+        }
+      }
+      return;
+    }
+    if(!desk()&&measure()&&!drag&&!raf)apply(Y[state]);
+  }
+  return {show:show,set:set,label:label,refresh:refresh,desk:desk,peekPx:function(){return desk()?0:peekH},drawerOpen:function(){return desk()&&dOpen}};
+})();
+/* la tarjeta flota en escritorio y viaja dentro de la hoja en celular */
+function hostCard(){const c=$('selcard'),h=mqD.matches?$('cardhost'):$('sheetcard');if(c.parentNode!==h)h.appendChild(c)}
+mqD.addEventListener('change',hostCard);
 
 /* ---------- MAPA REAL (MapLibre GL JS + OpenFreeMap) ---------- */
 /* Se carga bajo demanda. Si el script, el estilo o WebGL fallan (o no hay red), queda el mapa ilustrado.
@@ -1062,9 +1329,15 @@ const Real=(function(){
   const MAXB=[[-70.85,-33.70],[-70.45,-33.30]],MAXZ=16; /* no mas cerca: privacidad */
   const START=[[-70.735,-33.505],[-70.545,-33.380]];
   const R={state:'idle',on:false,ready:false,picking:false,pend:null};
-  let map=null,marks={},clusters={},cem=null,ghost=null,ghostOn=false,timer=0,pendingFocus=null,netBad=false,needsFit=false,ctl=null,down=null;
+  let ro=null,map=null,marks={},clusters={},cem=null,ghost=null,ghostOn=false,timer=0,pendingFocus=null,netBad=false,needsFit=false,ctl=null,down=null;
   const reduce=function(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
   const outQ=function(t){return 1-Math.pow(1-t,4)};
+  /* el centro util del mapa descuenta lo que flota encima: cajon a la derecha (escritorio) u hoja asomada (celular) */
+  function pad(){
+    const cap=Math.round(window.innerHeight*.38); /* en apaisado, nunca mas de 38 % arriba ni abajo */
+    return Sheet.desk()?{top:Math.min(90,cap),left:24,right:Sheet.drawerOpen()?356:24,bottom:24}:{top:Math.min(110,cap),left:16,right:16,bottom:Math.min(Sheet.peekPx()+16,cap)};
+  }
+  R.repad=function(){if(map&&R.ready)map.easeTo({padding:pad(),duration:reduce()?0:400,easing:outQ})};
   function webgl(){try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return true}catch(_){return false}}
   function loadJs(){return new Promise(function(ok,no){
     if(window.maplibregl)return ok();
@@ -1081,9 +1354,10 @@ const Real=(function(){
   function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
   /* estilo «luz de vela»: se recolorea el JSON de OpenFreeMap con los tokens del sitio */
   function candle(st){
-    const C={land:tok('--m-land'),land2:tok('--m-land-2'),water:tok('--m-water'),river:tok('--m-river'),riverHi:tok('--m-river-hi'),
-      road:tok('--m-road'),roadHi:tok('--m-road-hi'),roadTop:tok('--m-road-top'),park:tok('--m-park'),cem:tok('--m-cem'),
-      bld:tok('--m-bld'),rail:tok('--m-rail'),halo:tok('--m-halo'),label:tok('--text-dim'),pool:tok('--pool')};
+    const C={land:tok('--m-land'),land2:tok('--m-land-2'),water:tok('--m-water'),river:tok('--m-river'),riverHi:tok('--m-river-hi'),riverGlow:tok('--m-river-glow'),
+      road:tok('--m-road'),roadHi:tok('--m-road-hi'),roadTop:tok('--m-road-top'),roadGlow:tok('--m-road-glow'),park:tok('--m-park'),cem:tok('--m-cem'),
+      bld:tok('--m-bld'),rail:tok('--m-rail'),halo:tok('--m-halo'),label:tok('--m-label'),pool:tok('--pool')};
+    const glow={}; /* calles principales y rio: brillo tenue debajo del trazo */
     delete st.sprite;
     const font=['Noto Sans Regular'];
     st.layers.forEach(function(l){
@@ -1098,20 +1372,35 @@ const Real=(function(){
         P['fill-color']=sl==='water'?C.water:sl==='transportation'?C.road:/cemetery/.test(id)?C.cem:/park|wood|grass|forest|wetland|pitch|garden|recreation|golf/.test(id)?C.park:C.land2;
         P['fill-opacity']=1;return}
       if(t==='line'){
-        if(sl==='waterway'){P['line-color']=C.river;P['line-width']=['interpolate',['exponential',1.4],['zoom'],8,1,12,3.6,16,12];delete P['line-dasharray'];return}
+        if(sl==='waterway'){P['line-color']=C.river;P['line-width']=['interpolate',['exponential',1.4],['zoom'],8,1.4,12,4.6,16,14];delete P['line-dasharray'];glow[id]='river';return}
         if(sl==='transportation'){
           const rail=/rail|transit/.test(id),major=!rail&&/major|motorway|trunk|primary|secondary|tertiary/.test(id);
           P['line-color']=/dash/.test(id)?C.land:/casing/.test(id)?C.halo:rail?C.rail:major?(/motorway|trunk|primary/.test(id)?C.roadTop:C.roadHi):C.road;
           if(/path|pedestrian/.test(id))P['line-opacity']=.7;
+          if(major&&!rail&&!/casing|dash|subtle/.test(id))if(/motorway|trunk|primary/.test(id))glow[id]='road';
           return}
         hide();return}
       if(t==='symbol'){
         delete L['icon-image'];
-        P['text-color']=/water|waterway/.test(id)?C.riverHi:C.label;P['text-halo-color']=C.halo;P['text-halo-width']=1.6;P['text-halo-blur']=.5;
+        if(typeof L['text-size']==='number')L['text-size']=Math.round(L['text-size']*1.3*10)/10; /* etiquetas mas grandes */
+        if(/^place_/.test(id))L['text-transform']='none';
+        P['text-color']=/water|waterway/.test(id)?C.riverHi:C.label;P['text-halo-color']=C.halo;P['text-halo-width']=2;P['text-halo-blur']=.6;P['text-opacity']=1;
         if(/^place_(suburb|other)$/.test(id))delete l.maxzoom;
       }
     });
     /* cerros como etiquetas propias (las comunas ya vienen en el estilo); el Mapocho se rotula sobre su cauce */
+    /* los brillos se insertan justo antes del trazo que iluminan */
+    const lay=[];
+    st.layers.forEach(function(l){
+      if(glow[l.id]&&l.layout.visibility!=='none'){
+        const g=JSON.parse(JSON.stringify(l)),riv=glow[l.id]==='river';
+        g.id=l.id+'-brillo';g.paint={'line-color':riv?C.riverGlow:C.roadGlow,'line-blur':riv?8:6,'line-opacity':.45,
+          'line-width':['interpolate',['exponential',1.4],['zoom'],9,riv?3:2.5,13,riv?9:8,16,riv?26:22]};
+        lay.push(g);
+      }
+      lay.push(l);
+    });
+    st.layers=lay;
     const feats=[];
     feats.push({type:'Feature',properties:{n:'Cerro San Cristóbal',k:'cerro'},geometry:{type:'Point',coordinates:[-70.6305,-33.4225]}},{type:'Feature',properties:{n:'Cerro Santa Lucía',k:'cerro'},geometry:{type:'Point',coordinates:[-70.6430,-33.4400]}});
     st.sources.lugares={type:'geojson',data:{type:'FeatureCollection',features:feats}};
@@ -1120,11 +1409,11 @@ const Real=(function(){
     const si=st.layers.findIndex(function(l){return l.type==='symbol'&&l.layout.visibility!=='none'});
     st.layers.splice(si<0?st.layers.length:si,0,{id:'luces',type:'circle',source:'luces',paint:{
       'circle-color':C.pool,'circle-blur':1,
-      'circle-radius':['interpolate',['linear'],['zoom'],10,['case',['==',['get','sel'],1],34,24],14,['case',['==',['get','sel'],1],66,48],17,['case',['==',['get','sel'],1],110,84]],
-      'circle-opacity':['case',['==',['get','sel'],1],.3,.17]}});
+      'circle-radius':['interpolate',['linear'],['zoom'],10,['case',['==',['get','sel'],1],44,32],14,['case',['==',['get','sel'],1],88,66],17,['case',['==',['get','sel'],1],150,112]],
+      'circle-opacity':['case',['==',['get','sel'],1],.42,.26]}});
     st.layers.push(
-      {id:'cerros',type:'symbol',source:'lugares',filter:['==',['get','k'],'cerro'],minzoom:11,layout:{'text-field':['get','n'],'text-font':font,'text-size':13,'text-letter-spacing':.03},paint:Object.assign({'text-color':C.label,'text-opacity':.85},halo)},
-      {id:'mapocho',type:'symbol',source:'openmaptiles','source-layer':'waterway',filter:['has','name'],minzoom:11,layout:{'symbol-placement':'line','text-field':['coalesce',['get','name:es'],['get','name']],'text-font':font,'text-size':13,'text-letter-spacing':.12},paint:Object.assign({'text-color':C.riverHi},halo)});
+      {id:'cerros',type:'symbol',source:'lugares',filter:['==',['get','k'],'cerro'],minzoom:11,layout:{'text-field':['get','n'],'text-font':font,'text-size':14,'text-letter-spacing':.03},paint:Object.assign({'text-color':C.label,'text-opacity':.85},halo)},
+      {id:'mapocho',type:'symbol',source:'openmaptiles','source-layer':'waterway',filter:['has','name'],minzoom:11,layout:{'symbol-placement':'line','text-field':['coalesce',['get','name:es'],['get','name']],'text-font':font,'text-size':14,'text-letter-spacing':.12},paint:Object.assign({'text-color':C.riverHi},halo)});
     return st;
   }
 
@@ -1141,30 +1430,33 @@ const Real=(function(){
     if(R.state==='failed')return;
     R.state='failed';R.ready=false;R.on=false;clearTimeout(timer);
     try{ctl&&ctl.abort()}catch(_){}
+    try{ro&&ro.disconnect()}catch(_){}ro=null;
     try{map&&map.remove()}catch(_){}
     map=null;marks={};clusters={};
     const pend=R.pend;R.picking=false;R.pend=null;$('pickbar').hidden=true;
-    $('mapreal').hidden=true;$('maploading').hidden=true;$('mapwrap').hidden=false;$('foot-osm').hidden=true;
-    $('view-mapa').classList.add('svgon');$('note-fb').hidden=false;$('note-real').hidden=true;$('map-net').hidden=true;
-    initMap();bootMap();
+    $('mapstage').classList.remove('real');$('mapreal').classList.remove('picking');$('note-real').hidden=true;
+    $('mapreal').hidden=true;$('maploading').hidden=true;$('foot-osm').hidden=true;
+    $('view-mapa').classList.add('svgon');$('note-fb').hidden=false;$('map-net').hidden=true;
+    ensureScene();
     if(pend)commitNew(pend,false);
   }
   function build(style){
     clearTimeout(timer);
     let st;try{st=candle(style)}catch(e){return fail(e)}
-    $('maploading').hidden=true;$('mapreal').hidden=false;
+    $('mapreal').hidden=false; /* invisible hasta que cargue: la escena ilustrada sigue a la vista */
     needsFit=$('maplib').clientWidth<10;
     try{
-      map=new maplibregl.Map({container:'maplib',style:st,bounds:START,fitBoundsOptions:{padding:16,maxZoom:12.6},maxBounds:MAXB,minZoom:10,maxZoom:MAXZ,
+      map=new maplibregl.Map({container:'maplib',style:st,bounds:START,fitBoundsOptions:{padding:pad(),maxZoom:12.6},maxBounds:MAXB,minZoom:10,maxZoom:MAXZ,
         pitch:0,maxPitch:0,dragRotate:false,touchPitch:false,pitchWithRotate:false,attributionControl:false,renderWorldCopies:false,
-        cooperativeGestures:true,fadeDuration:reduce()?0:200,
-        locale:{'NavigationControl.ZoomIn':'Acercar','NavigationControl.ZoomOut':'Alejar','AttributionControl.ToggleAttribution':'Mostrar atribución','AttributionControl.MapFeedback':'Comentarios del mapa','Map.Title':'Mapa','Marker.Title':'Animita',
-          'CooperativeGesturesHandler.WindowsHelpText':'Usa Ctrl + rueda para acercar el mapa','CooperativeGesturesHandler.MacHelpText':'Usa ⌘ + rueda para acercar el mapa','CooperativeGesturesHandler.MobileHelpText':'Usa dos dedos para mover el mapa'}});
+        fadeDuration:reduce()?0:200, /* sin cooperativeGestures: la vista Mapa es pantalla completa y no hay scroll de pagina que atrapar */
+        locale:{'NavigationControl.ZoomIn':'Acercar','NavigationControl.ZoomOut':'Alejar','AttributionControl.ToggleAttribution':'Mostrar atribución','AttributionControl.MapFeedback':'Comentarios del mapa','Map.Title':'Mapa','Marker.Title':'Animita'}});
     }catch(e){return fail(e)}
     timer=setTimeout(function(){fail('tiempo')},8000);
+    if(/[?&]caso-extremo/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__map=map; /* solo desarrollo */
     map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
-    map.addControl(new maplibregl.NavigationControl({showCompass:false,visualizePitch:false}),'top-right');
-    map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-right');
+    map.addControl(new maplibregl.AttributionControl({compact:!Sheet.desk()}),'bottom-right'); /* en celular, compacta: no tapa marcadores sobre la hoja */
+    map.addControl(new maplibregl.NavigationControl({showCompass:false,visualizePitch:false}),'bottom-right');
+    if(window.ResizeObserver){ro=new ResizeObserver(function(){if(map)map.resize()});ro.observe($('maplib'))} /* el contenedor llena la pantalla y cambia con la barra del navegador */
     map.getCanvas().addEventListener('webglcontextlost',function(){fail('contexto')});
     map.on('error',function(e){
       console.debug('mapa:',e&&e.error&&e.error.message);
@@ -1174,12 +1466,21 @@ const Real=(function(){
     map.once('load',function(){
       if(R.state!=='loading')return;
       clearTimeout(timer);R.state='ready';R.ready=R.on=true;
-      $('note-real').hidden=false;$('foot-osm').hidden=false;
+      $('foot-osm').hidden=false;$('note-real').hidden=false;
       const el=document.createElement('div');el.className='cem';el.setAttribute('role','presentation');
       el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="1.4"/><path d="M12 8.5v7M9.5 11h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span aria-hidden="true">Cementerio General</span>';
       cem=new maplibregl.Marker({element:el,anchor:'left'}).setLngLat([-70.649,-33.413]).addTo(map);
-      const mp=$('maplib');mp.classList.add('boot');setTimeout(function(){mp.classList.remove('boot')},200+(S.animitas.length-1)*55+700);
+      /* del mapa ilustrado al real: fundido largo; las velas del mapa real se encienden despues, de centro hacia afuera */
+      const mp=$('maplib');mp.classList.add('boot');setTimeout(function(){mp.classList.remove('boot')},260+Math.min(S.animitas.length-1,16)*70+900);
+      $('maploading').hidden=true;$('mapstage').classList.add('real');
+      if(!Sheet.desk()){const at=document.querySelector('.mapreal .maplibregl-ctrl-attrib');if(at){at.classList.remove('maplibregl-compact-show');at.removeAttribute('open')}} /* atribucion plegada: un toque la abre */
       R.refresh();onZoom();
+      setTimeout(function(){
+        if(R.state!=='ready')return;
+        const a=document.activeElement;
+        $('mapwrap').hidden=true;svgOn=false;$('mapsvg').innerHTML='';$('view-mapa').classList.remove('svgon');
+        if(a&&a!==document.body&&!document.contains(a))$('h-mapa').focus({preventScroll:true});
+      },reduce()?400:1100);
     });
     map.on('zoomend',function(){onZoom();recluster();focusPending()});
     map.on('moveend',focusPending);
@@ -1209,7 +1510,7 @@ const Real=(function(){
   function showTip(id){
     if(!map)return;const a=byId(id),p=map.project([a.lng,a.lat]),w=$('maplib').clientWidth,tip=$('tip2');
     tip.innerHTML='<b>'+esc(a.name)+'</b><span>'+esc(a.comuna)+'</span>';
-    tip.style.left=clamp(p.x,80,Math.max(80,w-80))+'px';tip.style.top=Math.max(56,p.y-58)+'px';tip.classList.add('on');
+    tip.style.left=clamp(p.x,90,Math.max(90,w-90))+'px';tip.style.top=Math.max(84,p.y-86)+'px';tip.classList.add('on');
   }
 
   /* ----- marcadores y agrupacion ----- */
@@ -1249,7 +1550,7 @@ const Real=(function(){
   }
   function recluster(){
     if(!map||!R.ready)return;
-    const rad=map.getZoom()>=16?0:46,groups=[];
+    const rad=map.getZoom()>=16?0:58,groups=[];
     S.animitas.forEach(function(a){
       const p=map.project([a.lng,a.lat]);let g=null;
       if(rad)for(let i=0;i<groups.length;i++){if(Math.hypot(groups[i].x-p.x,groups[i].y-p.y)<=rad){g=groups[i];break}}
@@ -1264,7 +1565,7 @@ const Real=(function(){
       const ll=[g.m.reduce(function(s,a){return s+a.lng},0)/g.m.length,g.m.reduce(function(s,a){return s+a.lat},0)/g.m.length];
       if(!c){
         const el=document.createElement('button');el.type='button';el.className='hkc gone';el.dataset.sig=sig;
-        el.setAttribute('aria-label',g.m.length+' animitas juntas. Acercar el mapa');el.innerHTML='<span aria-hidden="true">'+g.m.length+'</span>';
+        el.setAttribute('aria-label',g.m.length+' animitas juntas. Acercar el mapa');el.innerHTML='<svg class="cf" viewBox="0 0 12 18" aria-hidden="true" focusable="false"><g class="flame"><path d="M6 0C10.500 5.500 11 10 6 14C1 10 1.500 5.500 6 0Z" fill="var(--flame)"/><path d="M6 6.500C8.200 9 8.200 11.300 6 13.500C3.800 11.300 3.800 9 6 6.500Z" fill="var(--flame-core)"/></g></svg><span aria-hidden="true">'+g.m.length+'</span>';
         c=clusters[sig]={el:el,ids:ids,mk:new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(ll).addTo(map)};
         requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('gone')})});
       }else c.mk.setLngLat(ll);
@@ -1280,7 +1581,7 @@ const Real=(function(){
     const z=map.getZoom();let cam=null;try{cam=map.cameraForBounds(b,{padding:90,maxZoom:MAXZ})}catch(_){}
     let zoom=cam&&cam.zoom!=null?cam.zoom:z+2;if(zoom<z+.6)zoom=z+2;
     pendingFocus=c.ids[0];
-    map.easeTo({center:cam?cam.center:c.mk.getLngLat(),zoom:Math.min(MAXZ,zoom),duration:reduce()?0:600,easing:outQ});
+    map.easeTo({center:cam?cam.center:c.mk.getLngLat(),zoom:Math.min(MAXZ,zoom),padding:pad(),duration:reduce()?0:600,easing:outQ});
   }
   function focusPending(){
     if(!pendingFocus)return;const m=marks[pendingFocus];pendingFocus=null;
@@ -1289,17 +1590,17 @@ const Real=(function(){
   R.sync=function(center){
     if(!R.ready)return;
     paintSel();
-    if(center){const a=byId(S.sel);map.easeTo({center:[a.lng,a.lat],zoom:Math.max(map.getZoom(),14),duration:reduce()?0:700,easing:outQ})}
+    if(center){const a=byId(S.sel);map.easeTo({center:[a.lng,a.lat],zoom:Math.max(map.getZoom(),14),padding:pad(),duration:reduce()?0:700,easing:outQ})}
   };
   R.show=function(){
     if(!map)return;
     map.resize();
-    if(needsFit&&$('maplib').clientWidth>10){needsFit=false;map.fitBounds(START,{padding:16,maxZoom:12.6,animate:false})}
+    if(needsFit&&$('maplib').clientWidth>10){needsFit=false;map.fitBounds(START,{padding:pad(),maxZoom:12.6,animate:false})}
     recluster();
   };
   R.reveal=function(id){
     const m=marks[id];if(!m)return;
-    if(m.el.classList.contains('gone')){pendingFocus=id;const a=byId(id);map.easeTo({center:[a.lng,a.lat],zoom:Math.max(map.getZoom(),14),duration:reduce()?0:600,easing:outQ})}
+    if(m.el.classList.contains('gone')){pendingFocus=id;const a=byId(id);map.easeTo({center:[a.lng,a.lat],zoom:Math.max(map.getZoom(),14),padding:pad(),duration:reduce()?0:600,easing:outQ})}
     else m.el.focus({preventScroll:true});
   };
 
@@ -1309,7 +1610,8 @@ const Real=(function(){
     $('pickbar').hidden=false;$('mapreal').classList.add('picking');
     $('pick-msg').textContent='Toca el lugar donde quieres dejarla. Se mostrará aproximada, a unos 100 m.';
     const c=COMUNA_LL[R.pend.comuna]||COMUNA_LL.Santiago;
-    map.easeTo({center:[c[1],c[0]],zoom:14,duration:reduce()?0:700,easing:outQ});
+    Sheet.set('peek');
+    map.easeTo({center:[c[1],c[0]],zoom:14,padding:pad(),duration:reduce()?0:700,easing:outQ});
     $('pick-msg').focus({preventScroll:true});
   };
   R.endPick=function(){
@@ -1593,7 +1895,8 @@ function route(){
     const a=$('nav-'+n);if(n===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   document.title=(v==='animita'?byId(S.sel).name:TITLES[v])+' · Animitas de Santiago';
-  if(v==='mapa'){bootMap();Real.ensure();Real.show()}else if(Real.picking)Real.endPick();
+  document.documentElement.classList.toggle('vmapa',v==='mapa');
+  if(v==='mapa'){ensureScene();Real.ensure();Real.show();Sheet.show()}else if(Real.picking)Real.endPick();
   $('map-ok').textContent=(v==='mapa'&&okPending)?OKMSG:'';
   if(v==='mapa')okPending=false;
   if(v==='animita')renderFicha();
@@ -1606,7 +1909,7 @@ function route(){
   if(v==='construir'&&backFromPick){backFromPick=false;$('btn-ubicar').focus({preventScroll:true})}
 }
 $('skip').addEventListener('click',function(e){e.preventDefault();$('main').focus()});
-initSide();initFicha();initEditor();
+hostCard();initSide();initFicha();initEditor();
 window.addEventListener('hashchange',route);
 route();
 })();
