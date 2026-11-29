@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Animitas de Santiago · Prototipo</title>
 <meta name="description" content="Prototipo de un mapa ilustrado para recordar a quienes ya no están. Personas y fechas de ejemplo: no se guarda ni se publica nada.">
 <meta name="robots" content="noindex,nofollow">
@@ -54,7 +54,7 @@ html{background:#0e0c0b}
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
   --map-bg:#0a0e16; --land:#1b1813; --land-line:#52422d; --river:#1f4a73; --river-hi:#8fb8dc; --river-dash:#4a82b4; --land-has:#2e251a; --mt-3:#232d42;
   --mt-1:#151b29; --mt-2:#1d2536; --mt-rim:#3a4863; --hill:#1b2a22; --hill-line:#355140;
-  --m-land:#19140f; --m-land-2:#1e1812; --m-water:#12304d; --m-river:#2a5f8f; --m-river-hi:#9cc0e2; --m-river-glow:rgba(110,170,225,.34); --m-road:#271d14; --m-road-hi:#3a2c1e; --m-road-top:#9a7234; --m-road-glow:rgba(240,166,60,.26); --m-park:#1c2c20; --m-cem:#2a2417; --m-bld:#2a2018; --m-rail:#35291e; --m-halo:rgba(14,10,7,.92); --m-label:#eadfc8;
+  --m-land:#19140f; --m-land-2:#1e1812; --m-water:#12304d; --m-river:#2a5f8f; --m-river-hi:#9cc0e2; --m-river-glow:rgba(110,170,225,.34); --m-road:#271d14; --m-road-hi:#3a2c1e; --m-road-top:#9a7234; --m-road-glow:rgba(240,166,60,.26); --m-road-top-sm:#6b5128; --m-road-glow-sm:rgba(240,166,60,.12); --m-park:#1c2c20; --m-cem:#2a2417; --m-bld:#2a2018; --m-rail:#35291e; --m-halo:rgba(14,10,7,.92); --m-label:#eadfc8;
   --hh:calc(56px + env(safe-area-inset-top,0px));
   --mat:rgba(32,23,16,.70); --mat-solid:#211810; --mat-line:rgba(255,210,122,.16); --mat-hi:rgba(255,226,170,.10); --hdr-a:rgba(14,10,7,.82); --hdr-b:rgba(14,10,7,.46); --hdr-map-a:rgba(14,10,7,1); --hdr-map-b:rgba(14,10,7,.96); --scrim:rgba(8,6,4,.78); --vig-soft:rgba(5,6,10,.55); --stage-glow:rgba(240,166,60,.12);
   --halo-1:rgba(255,176,80,.34); --halo-2:rgba(255,176,80,.10); --halo-sel:rgba(255,196,110,.55); --clu-a:#4a3320; --clu-b:#1c140e;
@@ -335,61 +335,129 @@ main:focus{outline:none}
 .scene{position:relative;background:linear-gradient(to bottom,var(--sky-top),var(--sky-low) 82%,var(--stage));border:1px solid var(--mat-line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -34px var(--shadow)}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 62%,transparent 50%,var(--vig))}
 
-/* ficha */
-.ficha{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;margin-top:20px;align-items:start}
-.ent1 .art{animation:artin .28s var(--ease) both}
+/* ficha: la animita de noche, de frente; el nombre es una placa y las ofrendas flotan sobre el suelo */
+.fscene{--ah:min(clamp(320px,56svh,520px),calc(100vw - 62px));--pt:32px;--pad:14px;position:relative;isolation:isolate;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "pl" "pn" "es";
+  margin:20px min(0px,calc((100% - min(1320px,100vw - 32px))/2)) 0;padding:var(--pt) var(--pad) 0;border-radius:22px;
+  background:linear-gradient(to bottom,var(--sky-top),var(--sky-low) calc(var(--pt) + var(--ah)*.9),var(--floor-b) calc(var(--pt) + var(--ah)*.9 + 1px))}
+.fscene>*{position:relative;z-index:3}
+/* cielo que se extiende fuera del dibujo: estrellas y cerros estaticos */
+.fsky,.stage .fsky{position:absolute;left:0;right:0;top:0;height:calc(var(--pt) + var(--ah)*.9);z-index:0;overflow:hidden;pointer-events:none}
+.stage .fsky{height:90%}
+.fsky i{position:absolute;border-radius:50%;background:var(--text)}
+.fsky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:
+  radial-gradient(ellipse 34% 100% at 12% 100%,var(--mt-1) 0 68%,transparent 70%),
+  radial-gradient(ellipse 42% 86% at 88% 100%,var(--mt-1) 0 68%,transparent 70%),
+  radial-gradient(ellipse 70% 52% at 50% 100%,var(--mt-2) 0 68%,transparent 70%);opacity:.75}
+.fart{grid-area:art;position:relative;justify-self:center;width:var(--ah);max-width:100%;z-index:1}
+.stage .fart{width:min(100%,calc(100svh - var(--hh) - 270px));margin:0 auto}
+/* suelo continuo: la franja de tierra sigue mas alla del dibujo */
+.fart::before{content:"";position:absolute;left:-100vw;right:-100vw;bottom:0;height:10%;background:linear-gradient(to bottom,var(--floor-a),var(--floor-b));z-index:0}
+.fart svg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.ent1 .fart{animation:artin .28s var(--ease) both}
 @keyframes artin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-.art svg{display:block;width:100%;height:auto;max-height:78svh;position:relative;z-index:1}
-.ficha h2{font-size:clamp(34px,5.2vw,62px);letter-spacing:-.02em;line-height:1.02;margin-bottom:10px}
-.years{color:var(--text-dim);font:italic 400 21px/1.3 var(--font-head);margin-bottom:24px}
-.dedic{margin:0 0 24px;border-top:1px solid var(--amber-a2);padding-top:20px;font:italic 400 clamp(21px,2.4vw,26px)/1.45 var(--font-head);max-width:32ch;text-wrap:pretty;overflow-wrap:anywhere;white-space:pre-line}
-.where{color:var(--text-dim);font-size:15px;margin-bottom:12px}
-.ficha .tag{margin-bottom:32px}
-.counts{display:flex;flex-wrap:wrap;gap:16px 0;margin:0 0 24px;padding:0}
-.counts div{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;padding-right:32px}
-.counts div+div{border-left:1px solid var(--line);padding-left:32px}
-.counts dt{color:var(--text-dim);font-size:14px;line-height:1.2}
-.counts dd{margin:0;font:500 44px/1 var(--font-head);color:var(--amber-hi);display:inline-block;font-variant-numeric:lining-nums tabular-nums}
+.fplaca,.fpanel{background:var(--mat);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--mat-line);border-radius:18px;box-shadow:0 24px 46px -24px var(--shadow),inset 0 1px 0 var(--mat-hi);padding:22px 24px;min-width:0}
+.fplaca{grid-area:pl}
+.fpanel{grid-area:pn}
+.fplaca h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em;line-height:1.04;margin-bottom:8px}
+.years{color:var(--text-dim);font:italic 400 19px/1.3 var(--font-head);margin-bottom:16px}
+.dedic{margin:0 0 16px;border-top:1px solid var(--amber-a2);padding-top:16px;font:italic 400 clamp(19px,1.7vw,23px)/1.45 var(--font-head);max-width:30ch;text-wrap:pretty;overflow-wrap:anywhere;white-space:pre-line}
+.where{color:var(--text-dim);font-size:14px;margin-bottom:10px}
+.fplaca .tag{margin:0}
+.fp-t{font:500 20px/1.2 var(--font-head);margin:0 0 14px}
+.ofr{display:flex;flex-direction:column;gap:12px}
+.ofr-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 9px}
+.ofr-row[hidden]{display:none}
+.ofr-row li{flex:none}
+.ofr-row svg{display:block;width:100%;height:auto;overflow:visible}
+.ofr-row .more{font:italic 400 16px/1 var(--font-head);color:var(--text-dim);align-self:center;padding:0 4px}
+.ofr-n{margin-top:12px;color:var(--text-dim);font-size:13.5px;line-height:1.4}
+.fpanel .acts{margin-top:16px;gap:10px}
+.fpanel .acts .btn{flex:1 1 150px}
+.fpanel .btn:not(.btn-p){background:var(--mat-hi);border-color:var(--mat-line)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.msg{min-height:24px;margin-top:10px;color:var(--amber-hi);font-size:15px}
+.msg{min-height:24px;margin-top:8px;color:var(--amber-hi);font-size:15px}
 .msg.show{animation:msgin .2s var(--ease)}
-.rule{margin-top:6px;color:var(--text-dim);font-size:15px}
+.rule{color:var(--text-dim);font-size:13.5px}
+/* una vela nueva: la fila la recibe encendiendola, como en el dibujo */
+.ofr-row .nu{animation:rise .3s var(--ease) both}
+.ofr-row .nu .ign{animation:ignite .3s var(--ease) .14s both}
+.ofr-row .nu .gw{animation:glowin .45s var(--ease) .2s both}
 .view.on.ent1 .rise{animation:rise .3s var(--ease) both;animation-delay:calc(var(--k,0)*45ms + 60ms)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.estados{margin-top:56px;border-top:1px solid var(--line-soft);padding-top:24px}
-.estados h3{font-size:24px;margin-bottom:4px}
-.strip{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:24px 16px;margin:32px 0 0;padding:0;list-style:none}
-.strip::before{content:"";position:absolute;left:0;right:0;top:-14px;height:2px;border-radius:1px;background:linear-gradient(to right,var(--amber),var(--wilt))}
+.estados{grid-area:es;margin:10px calc(-1*var(--pad)) 0;padding:20px var(--pad) 26px;border-top:1px solid var(--line-soft);background:linear-gradient(to bottom,rgba(0,0,0,.2),transparent)}
+.estados h3{font-size:20px;margin-bottom:2px}
+.strip{display:flex;gap:14px;margin:0;padding:18px 0 0;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;
+  background:linear-gradient(to right,var(--amber),var(--wilt)) no-repeat 0 6px/100% 2px;background-attachment:local;touch-action:pan-x pan-y}
+.strip::-webkit-scrollbar{display:none}
+.strip li{flex:0 0 88px;scroll-snap-align:start}
 .strip figure{margin:0}
-.strip svg{display:block;width:100%;max-width:150px;height:auto;aspect-ratio:1;background:linear-gradient(to bottom,var(--sky-top),var(--stage));border:1px solid var(--line-soft);border-radius:var(--r-sm)}
-.strip figcaption{font-size:14px;color:var(--text-dim);margin-top:8px;line-height:1.3}
-.rep{margin-top:28px}
+.strip svg{display:block;width:100%;max-width:120px;height:auto;aspect-ratio:48/66;overflow:visible}
+.strip figcaption{font-size:13.5px;color:var(--text-dim);margin-top:4px;line-height:1.3}
+.rep{margin-top:20px}
 .rep-box{margin-top:8px;padding:14px;background:var(--surface);border-radius:var(--r-md);max-width:420px}
 .rep-box label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
 .rep-box input{accent-color:var(--amber);width:18px;height:18px}
 .rep-box .btn{margin-top:10px}
+@media(min-width:700px){
+  .fscene{--pad:24px;--ah:min(clamp(340px,60svh,520px),calc(100vw - 100px));grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"art art" "pl pn" "es es"}
+  .strip{overflow:visible}
+  .strip li{flex:1 1 0;min-width:0}
+}
+@media(min-width:1100px){
+  .fscene{--ah:clamp(380px,64svh,600px);--pad:32px;gap:0 28px;align-items:end;grid-template-columns:minmax(0,1fr) var(--ah) minmax(0,1fr);grid-template-areas:"pl art pn" "es es es"}
+  .fplaca,.fpanel{margin-bottom:30px}
+}
 
 /* editor */
-.ed{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;margin-top:20px;align-items:start}
-.stage-col{display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:12px}
-.stage{padding:0;transition:border-color .15s var(--ease)}
+.ritual{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px 36px;margin-top:24px;align-items:start}
+.stage-col{display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:calc(var(--hh) + 12px)}
+.stage{position:relative;isolation:isolate;padding:0;transition:border-color .15s var(--ease)}
 .stage.over{border-color:var(--amber)}
-.stage svg{display:block;width:100%;height:auto;max-height:70svh;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;z-index:1}
-.ed .pc{cursor:grab;touch-action:none}
-.ed .pc:active{cursor:grabbing}
-.ed .pc:focus{outline:none}
-.ed .pc .pi{transition:transform .16s var(--ease)}
-.ed .pc .dsh{opacity:0;transition:opacity .16s var(--ease)}
-.ed .pc.drag .pi{transform:translateY(-4px) scale(1.07)}
-.ed .pc.drag .dsh{opacity:.6}
+.stage svg{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.splaque{position:absolute;z-index:4;left:12px;top:12px;max-width:calc(100% - 24px);padding:6px 14px;border-radius:12px;background:var(--mat);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--mat-line);font:italic 400 17px/1.3 var(--font-head);color:var(--text);pointer-events:none}
+.splaque[hidden]{display:none}
+.splaque span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ritual .pc{cursor:grab;touch-action:none}
+.ritual .pc:active{cursor:grabbing}
+.ritual .pc:focus{outline:none}
+.ritual .pc .pi{transition:transform .16s var(--ease)}
+.ritual .pc .dsh{opacity:0;transition:opacity .16s var(--ease)}
+.ritual .pc.drag .pi{transform:translateY(-4px) scale(1.07)}
+.ritual .pc.drag .dsh{opacity:.6}
 #ring{pointer-events:none}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tools .btn{min-height:44px;padding:6px 12px;font-size:15px}
 .tools[hidden]{display:none}
 .hint{color:var(--text-dim);font-size:14px}
-.panel{display:flex;flex-direction:column;gap:30px;min-width:0}
+.rpanel{display:flex;flex-direction:column;gap:20px;min-width:0;padding:22px;border-radius:20px;background:linear-gradient(to bottom,var(--mat-solid),var(--bg-2));border:1px solid var(--mat-line);box-shadow:0 26px 50px -30px var(--shadow),inset 0 1px 0 var(--mat-hi)}
+.steps-now{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.steps{display:flex;list-style:none;margin:0;padding:0}
+.steps li{position:relative;flex:1 1 0;min-width:0}
+.steps li+li::before{content:"";position:absolute;left:calc(-50% + 18px);right:calc(50% + 18px);top:21px;height:1px;background:var(--line)}
+.steps li.done+li::before,.steps li:has([aria-current])::before{background:var(--amber-lo)}
+.steps button{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;min-height:44px;padding:4px 2px;background:none;border:0;border-radius:var(--r-sm);cursor:pointer;color:var(--text-dim)}
+.steps button:disabled{cursor:default;color:var(--text-faint);opacity:.7}
+.steps .sn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font:500 14px/1 var(--font-head);font-variant-numeric:lining-nums;background:var(--bg);transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
+.steps .st{font-size:13px;line-height:1.2;text-align:center}
+.steps li.done .sn{border-color:var(--amber-lo);color:var(--amber-hi)}
+.steps button[aria-current] .sn{border-color:var(--amber);background:var(--amber-a2);color:var(--amber-hi)}
+.steps button[aria-current]{color:var(--text)}
+@media(hover:hover) and (pointer:fine){.steps button:not(:disabled):hover .sn{border-color:var(--amber-lo)}}
+.pstep{display:flex;flex-direction:column;gap:22px;min-width:0}
+.pstep[hidden]{display:none}
+.pstep>h3{font-size:26px;letter-spacing:-.01em}
+.pstep>h3:focus{outline:none}
+.plead{color:var(--text-dim);font-size:15px;margin-top:-14px}
+.pstep.in{animation:stepin .22s var(--ease) both}
+@keyframes stepin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.pstep.in.back{animation-name:stepinb}
+@keyframes stepinb{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.rfoot{display:flex;flex-direction:column;gap:0}
+.rnav{display:flex;gap:10px;justify-content:space-between}
+.rnav .btn-p{margin-left:auto;min-width:150px}
+.rnav .btn[hidden]{display:none}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-legend,.lbl{font:500 19px/1.2 var(--font-head);padding:0;margin-bottom:10px;display:block}
+legend,.lbl{font:500 17px/1.2 var(--font-head);padding:0;margin-bottom:10px;display:block}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .opt{position:relative;display:block}
 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -427,16 +495,19 @@ body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .field select option{background:var(--bg-2);color:var(--text)}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-a1)}
 #f-nombre{font:italic 400 20px var(--font-head)}
-#btn-ubicar{width:100%;min-height:52px;font-size:17px}
+#btn-ubicar{min-height:48px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cnt{font-size:14px;color:var(--text-dim);text-align:right}
+.field .cnt{margin-top:-2px}
 .opt-t{font-weight:400;color:var(--text-dim)}
 .swname{margin:8px 0 0;font-size:14px;color:var(--text-dim);min-height:1.4em}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--amber);flex:none}
 .avisos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .avisos li{font-size:14.5px}
-.err{color:var(--warn);font-size:14.5px;min-height:22px;margin-top:8px}
+.err{color:var(--warn);font-size:14.5px;min-height:0;margin:0 0 10px}
+.err:empty{margin:0}
+.pfoot{margin-top:-8px}
 
 .foot{border-top:1px solid var(--line-soft);padding:32px 0 40px;color:var(--text-dim);font-size:14px}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
@@ -485,46 +556,73 @@ html.vmapa .foot{display:none}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
 
 @media(max-width:960px){
-  .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-  .ed{grid-template-columns:minmax(0,1fr) 320px;gap:24px}
+  .ritual{grid-template-columns:minmax(0,1fr) 340px;gap:24px}
   .cat{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(min-width:700px) and (max-width:960px){.strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:24px 10px}.strip figcaption{font-size:14px}}
 @media(max-width:759px){.c-long{display:none}.c-short{display:inline}.chip{padding:3px 8px}}
+/* bandejas con scroll horizontal: estructuras, colores y piezas caben sin bajar tanto (solo celular) */
 @media(max-width:699px){
-  .ficha{grid-template-columns:minmax(0,1fr)}
-  .ed{display:block}
-  .panel{margin-top:16px}
+  .view{padding-top:calc(var(--hh) + 20px)}
+  .view h2{font-size:26px}
+  #view-construir{padding-top:calc(var(--hh) + 0px)}
+  .rhead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pstep>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #view-animita{padding-top:calc(var(--hh) + 8px)}
   .foot-cols{grid-template-columns:minmax(0,1fr)}
   .n-long{display:none}.n-short{display:inline}
   .nav a{padding:0 11px}
-}
-/* movil: el escenario queda fijo bajo la cabecera mientras se completa el formulario */
-@media(max-width:699px) and (min-height:501px){
+  .tray{--edge:max(16px,env(safe-area-inset-left,0px))}
+  .opts.tray,.swatches,.cat.tray{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*var(--edge,16px));padding-inline:var(--edge,16px);
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--edge,16px),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--edge,16px),#000 calc(100% - 28px),transparent)}
+  .opts.tray::-webkit-scrollbar,.swatches::-webkit-scrollbar,.cat.tray::-webkit-scrollbar{display:none}
+  .opts.tray{display:flex;gap:8px;padding-block:4px}
+  .opts.tray .opt{flex:0 0 104px;scroll-snap-align:start}
+  .swatches{flex-wrap:nowrap;padding-block:3px}
+  .swatches .sw{flex:none;scroll-snap-align:start}
+  /* piezas: dos filas que se deslizan de lado */
+  .cat.tray{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-columns:84px;gap:8px;padding-block:10px;padding-inline:calc(var(--edge,16px) + 10px)}
+  .cat.tray li{scroll-snap-align:start}
+  .cat button{min-height:84px;font-size:13px}
+  /* el escenario queda fijo bajo la cabecera y el paso se arma debajo */
+  .ritual{display:block;margin-top:0}
   .stage-col{position:sticky;top:var(--hh);z-index:5;gap:8px;background:var(--bg);margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));box-shadow:0 14px 14px -14px var(--shadow)}
-  .stage svg{max-height:34svh}
+  .stage .fart{width:min(100%,calc(38svh - 4px))}
+  .stage .fart svg{transition:none}
   .tools{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   .tools::-webkit-scrollbar{display:none}
   .tools .btn{flex:none;white-space:nowrap}
-  .ed .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .panel input,.panel select,.panel textarea{scroll-margin-top:calc(34svh + var(--hh) + 72px)}
+  .ritual .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .rpanel{margin-top:0;padding:6px 16px 0;gap:14px;background:none;border:0;box-shadow:none;border-radius:0;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  .steps .st{display:none}
+  .steps li{display:flex;justify-content:center}
+  .steps button{flex-direction:row;gap:8px;width:auto;padding:4px 10px}
+  .steps button[aria-current] .st{display:inline;font-size:14px}
+  .steps li{flex:1 1 auto}
+  .steps li:has([aria-current]){flex:2 1 auto}
+  .steps li+li::before{left:calc(-50% + 14px);right:calc(50% + 14px)}
+  .pstep{gap:14px}
+  .swname{display:none}
+  .stage-col{padding-bottom:4px}
+  .plead{margin-top:0;font-size:14px}
+  .rpanel input,.rpanel select,.rpanel textarea{scroll-margin-top:calc(38svh + var(--hh) + 120px);scroll-margin-bottom:96px}
+  /* barra de pasos pegada abajo */
+  .rfoot{position:sticky;bottom:0;z-index:6;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 78%,transparent);margin-top:8px}
+  .rnav .btn{flex:1 1 0}
+  .rnav .btn-p{min-width:0}
+  /* con el teclado abierto el escenario se encoge */
+  .ritual.typing .stage .fart{width:min(100%,16svh)}
+  .ritual.typing .splaque{font-size:13px;padding:2px 10px;left:6px;top:6px;border-radius:9px}
 }
 @media(max-width:520px){
-  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cat{grid-template-columns:repeat(3,minmax(0,1fr))}
   .row2{grid-template-columns:1fr}
-  .counts div{padding-right:20px}.counts div+div{padding-left:20px}
-  .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+@media(max-width:359px){.brandrow{gap:8px}.chip{font-size:11px;padding:2px 6px;letter-spacing:0}.nav a{padding:0 7px;font-size:14px}.brand svg{width:16px}.hin{gap:6px}}
 @media(max-width:419px){.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-/* horizontal con poca altura: ficha y editor en dos columnas */
 @media(max-width:559px){.intro .lead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* horizontal con poca altura */
 @media(max-height:500px) and (orientation:landscape){
-  .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-  .ed{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}
-  .panel{margin-top:0}
-  .art svg,.stage svg{max-height:84svh}
+  .ritual{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}
+  .stage .fart{width:min(100%,calc(100svh - var(--hh) - 70px))}
   .view{padding:calc(var(--hh) + 16px) 0 32px}
   .intro .lead{display:none}
 }
@@ -548,7 +646,8 @@ html.vmapa .foot{display:none}
 @media(prefers-reduced-motion:reduce){
   /* suave, no cero: llamas, bruma y estrellas quietas; las entradas quedan en un fundido corto */
   .flame,.core,.glow,.tw,.star,.sway,.spin,.fogd{animation:none}
-  .view.on,.msg.show,.ent1 .art,.view.on.ent1 .rise,.pi.enter,.pi.dropin,.fi-in .pi,.boot .mk .ent,.boot .pool{animation:fade .2s linear both;animation-delay:0s}
+  .view.on,.msg.show,.ent1 .fart,.view.on.ent1 .rise,.pi.enter,.pi.dropin,.fi-in .pi,.boot .mk .ent,.boot .pool,.pstep.in,.pstep.in.back,.ofr-row .nu{animation:fade .2s linear both;animation-delay:0s}
+  .ofr-row .nu .ign,.ofr-row .nu .gw{animation:none}
   .pi.enter .ign,.fi-in .ign,.pi.enter .gw,.fi-in .gw{animation:none}
   .puff{display:none}
   .scene.lit::after{animation:bloomr .4s linear both}
@@ -649,56 +748,67 @@ html.vmapa .foot{display:none}
     </div>
   </section>
 
-  <!-- 2. FICHA -->
+  <!-- 2. FICHA: la animita de noche, de frente; el nombre es una placa y las ofrendas flotan sobre el suelo -->
   <section class="view" id="view-animita" aria-labelledby="h-animita">
-    <div class="ficha">
-      <div class="art scene"><svg id="fi-art" viewBox="0 0 300 300" role="img" aria-label="Dibujo de la animita"></svg></div>
-      <div>
-        <h2 class="rise" id="h-animita" tabindex="-1"></h2>
-        <p class="years rise" style="--k:1" id="fi-years"></p>
-        <p class="dedic rise" style="--k:2" id="fi-dedic"></p>
-        <p class="where rise" style="--k:3" id="fi-where"></p>
-        <p class="tag rise" style="--k:3" id="fi-tag"></p>
-        <dl class="counts rise" style="--k:4">
-          <div><dt id="l-velas">velas encendidas</dt><dd id="n-velas">0</dd></div>
-          <div><dt id="l-flores">flores</dt><dd id="n-flores">0</dd></div>
-        </dl>
-        <div class="acts rise" style="--k:5">
+    <div class="fscene scene" id="fscene">
+      <div class="fsky" id="fsky" aria-hidden="true"></div>
+      <div class="fplaca rise" style="--k:1">
+        <h2 id="h-animita" tabindex="-1"></h2>
+        <p class="years" id="fi-years"></p>
+        <p class="dedic" id="fi-dedic"></p>
+        <p class="where" id="fi-where"></p>
+        <p class="tag" id="fi-tag"></p>
+      </div>
+      <div class="fart"><svg id="fi-art" viewBox="0 0 300 300" role="img" aria-label="Dibujo de la animita"></svg></div>
+      <div class="fpanel rise" style="--k:3">
+        <h3 class="fp-t">Lo que le han dejado</h3>
+        <div class="ofr">
+          <ul class="ofr-row" id="ofr-velas" aria-hidden="true"></ul>
+          <ul class="ofr-row" id="ofr-flores" aria-hidden="true"></ul>
+        </div>
+        <p class="ofr-n" id="ofr-n"></p>
+        <div class="acts">
           <button class="btn btn-p" id="btn-vela" type="button">Encender una vela</button>
           <button class="btn" id="btn-flor" type="button">Dejar una flor</button>
         </div>
         <p class="msg" id="fi-msg" role="status" aria-live="polite"></p>
         <p class="rule">Las velas duran 7 días; vuelve a encender una.</p>
-        <div class="rep">
-          <button class="linkbtn" id="btn-denunciar" type="button" aria-expanded="false" aria-controls="rep-box">Reportar esta animita</button>
-          <div class="rep-box" id="rep-box" hidden>
-            <fieldset>
-              <legend>¿Qué te preocupa de esta animita?</legend>
-              <label><input type="radio" name="rep" value="menor" checked> Aparecen datos de un menor</label>
-              <label><input type="radio" name="rep" value="caso"> Corresponde a un caso en investigación</label>
-              <label><input type="radio" name="rep" value="burla"> Falta el respeto o es una burla</label>
-              <label><input type="radio" name="rep" value="otro"> Otro motivo</label>
-            </fieldset>
-            <button class="btn" id="btn-rep-enviar" type="button">Enviar aviso (demostración)</button>
-            <p class="small" id="rep-ok" role="status" aria-live="polite"></p>
-          </div>
-        </div>
+      </div>
+      <div class="estados rise" style="--k:5">
+        <h3>El paso de los días</h3>
+        <p class="small">Una vela nueva y una casi apagada. Las flores frescas se marchitan en unos diez días.</p>
+        <ul class="strip" id="strip" tabindex="0" role="region" aria-label="El paso de los días"></ul>
       </div>
     </div>
-    <div class="estados">
-      <h3>El paso de los días</h3>
-      <p class="small">Una vela nueva y una casi apagada. Las flores frescas se marchitan en unos diez días.</p>
-      <ul class="strip" id="strip"></ul>
+    <div class="rep">
+      <button class="linkbtn" id="btn-denunciar" type="button" aria-expanded="false" aria-controls="rep-box">Reportar esta animita</button>
+      <div class="rep-box" id="rep-box" hidden>
+        <fieldset>
+          <legend>¿Qué te preocupa de esta animita?</legend>
+          <label><input type="radio" name="rep" value="menor" checked> Aparecen datos de un menor</label>
+          <label><input type="radio" name="rep" value="caso"> Corresponde a un caso en investigación</label>
+          <label><input type="radio" name="rep" value="burla"> Falta el respeto o es una burla</label>
+          <label><input type="radio" name="rep" value="otro"> Otro motivo</label>
+        </fieldset>
+        <button class="btn" id="btn-rep-enviar" type="button">Enviar aviso (demostración)</button>
+        <p class="small" id="rep-ok" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
-  <!-- 3. CONSTRUIR -->
+  <!-- 3. CONSTRUIR: un ritual en 4 pasos; el escenario queda a la vista mientras se arma -->
   <section class="view" id="view-construir" aria-labelledby="h-construir">
-    <h2 id="h-construir" tabindex="-1">Construir tu animita</h2>
-    <p class="lead">Elige una estructura, píntala y suma lo que quieras dejar. Puedes arrastrar cada pieza.</p>
-    <div class="ed">
+    <div class="rhead">
+      <h2 id="h-construir" tabindex="-1">Construir tu animita</h2>
+      <p class="lead">Se arma en cuatro pasos. Puedes volver a cambiar lo anterior cuando quieras.</p>
+    </div>
+    <div class="ritual" id="ritual">
       <div class="stage-col">
-        <div class="stage scene" id="stage-box"><svg id="ed-stage" viewBox="0 0 300 300" role="group" aria-label="Escenario de la animita. Las piezas se mueven con el puntero o con las flechas."></svg></div>
+        <div class="stage scene" id="stage-box">
+          <div class="fsky" id="stage-sky" aria-hidden="true"></div>
+          <div class="fart"><svg id="ed-stage" viewBox="0 0 300 300" role="group" aria-label="Escenario de la animita. Las piezas se mueven con el puntero o con las flechas."></svg></div>
+          <div class="splaque" id="splaque" aria-hidden="true" hidden><span></span></div>
+        </div>
         <div class="tools" id="ed-tools" role="group" aria-label="Pieza seleccionada" hidden>
           <button class="btn" id="ed-izq" type="button" aria-label="Mover a la izquierda">&#9664;</button>
           <button class="btn" id="ed-arr" type="button" aria-label="Mover hacia arriba">&#9650;</button>
@@ -711,53 +821,78 @@ html.vmapa .foot{display:none}
         </div>
         <p class="hint" id="ed-hint" role="status" aria-live="polite">Elige una pieza para moverla. Con el teclado: flechas para mover, Re Pág y Av Pág para cambiar de pieza, Supr para quitar.</p>
       </div>
-      <div class="panel">
-        <fieldset>
-          <legend>Estructura</legend>
-          <div class="opts" id="ed-estructuras"></div>
-        </fieldset>
-        <fieldset>
-          <legend>Pintura</legend>
-          <div class="swatches" id="ed-pintura"></div>
-          <p class="swname" id="sn-pintura" aria-hidden="true"></p>
-        </fieldset>
-        <fieldset>
-          <legend>Techo</legend>
-          <div class="swatches" id="ed-techo"></div>
-          <p class="swname" id="sn-techo" aria-hidden="true"></p>
-        </fieldset>
-        <div>
-          <span class="lbl" id="cat-lbl">Piezas</span>
-          <ul class="cat" id="ed-catalogo" aria-labelledby="cat-lbl"></ul>
-          <p class="small" style="margin-top:8px">Toca una pieza para agregarla, o arrástrala al escenario. La foto es un marco vacío: las fotos se revisan antes de publicarse.</p>
-        </div>
-        <div class="field">
-          <label for="f-nombre">¿A quién recuerdas?</label>
-          <input type="text" id="f-nombre" name="nombre" maxlength="80" autocomplete="off" spellcheck="false" required aria-required="true">
-        </div>
-        <div class="row2">
-          <div class="field"><label for="f-desde">Nació <span class="opt-t">(año, opcional)</span></label><input type="text" id="f-desde" name="nacio" inputmode="numeric" maxlength="4" autocomplete="off"></div>
-          <div class="field"><label for="f-hasta">Falleció <span class="opt-t">(año, opcional)</span></label><input type="text" id="f-hasta" name="fallecio" inputmode="numeric" maxlength="4" autocomplete="off"></div>
-        </div>
-        <div class="field">
-          <label for="f-dedic">Dedicatoria</label>
-          <textarea id="f-dedic" name="dedicatoria" maxlength="140" aria-describedby="f-help f-count"></textarea>
-          <span class="hlp" id="f-help">Una frase breve para recordarle.</span>
-          <span class="cnt" id="f-count">0 de 140</span>
-        </div>
-        <div class="field">
-          <label for="f-comuna">Comuna</label>
-          <select id="f-comuna" name="comuna" required aria-required="true"><option value="">Elige una comuna</option></select>
-        </div>
-        <ul class="avisos" aria-label="Avisos de privacidad">
-          <li>La ubicación se muestra aproximada.</li>
-          <li>Las fotos se revisan antes de publicarse.</li>
-          <li>No publiques datos de menores ni de casos en investigación.</li>
-        </ul>
-        <label class="check"><input type="checkbox" id="f-consent" required aria-required="true"><span>Cuento con el permiso de su familia para mostrar este nombre.</span></label>
-        <div>
-          <button class="btn btn-p" id="btn-ubicar" type="button">Ubicar en el mapa</button>
+      <div class="rpanel">
+        <nav aria-label="Pasos para construir">
+          <p class="steps-now" id="steps-now" aria-live="polite"></p>
+          <ol class="steps" id="steps">
+            <li><button type="button" data-go="1" aria-label="Paso 1: Estructura"><span class="sn" aria-hidden="true">1</span><span class="st">Estructura</span></button></li>
+            <li><button type="button" data-go="2" aria-label="Paso 2: Ofrendas"><span class="sn" aria-hidden="true">2</span><span class="st">Ofrendas</span></button></li>
+            <li><button type="button" data-go="3" aria-label="Paso 3: A quién"><span class="sn" aria-hidden="true">3</span><span class="st">A quién</span></button></li>
+            <li><button type="button" data-go="4" aria-label="Paso 4: Dónde"><span class="sn" aria-hidden="true">4</span><span class="st">Dónde</span></button></li>
+          </ol>
+        </nav>
+        <section class="pstep" data-step="1" aria-labelledby="ps1">
+          <h3 id="ps1" tabindex="-1">Estructura y colores</h3>
+          <fieldset>
+            <legend>Estructura</legend>
+            <div class="opts tray" id="ed-estructuras"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Pintura</legend>
+            <div class="swatches" id="ed-pintura"></div>
+            <p class="swname" id="sn-pintura" aria-hidden="true"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Techo</legend>
+            <div class="swatches" id="ed-techo"></div>
+            <p class="swname" id="sn-techo" aria-hidden="true"></p>
+          </fieldset>
+        </section>
+        <section class="pstep" data-step="2" aria-labelledby="ps2" hidden>
+          <h3 id="ps2" tabindex="-1">Ofrendas</h3>
+          <p class="plead">Toca una pieza para agregarla o arrástrala al escenario.</p>
+          <span class="lbl sr" id="cat-lbl">Piezas</span>
+          <ul class="cat tray" id="ed-catalogo" aria-labelledby="cat-lbl"></ul>
+          <p class="small pfoot"><span id="piece-n">0 de 40 piezas</span>. La foto es un marco vacío: las fotos se revisan antes de publicarse.</p>
+        </section>
+        <section class="pstep" data-step="3" aria-labelledby="ps3" hidden>
+          <h3 id="ps3" tabindex="-1">A quién recuerdas</h3>
+          <div class="field">
+            <label for="f-nombre">Nombre</label>
+            <input type="text" id="f-nombre" name="nombre" maxlength="80" autocomplete="off" spellcheck="false" required aria-required="true">
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-desde">Nació <span class="opt-t">(año, opcional)</span></label><input type="text" id="f-desde" name="nacio" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+            <div class="field"><label for="f-hasta">Falleció <span class="opt-t">(año, opcional)</span></label><input type="text" id="f-hasta" name="fallecio" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="f-dedic">Dedicatoria</label>
+            <textarea id="f-dedic" name="dedicatoria" maxlength="140" aria-describedby="f-help f-count"></textarea>
+            <span class="hlp" id="f-help">Una frase breve para recordarle.</span>
+            <span class="cnt" id="f-count">0 de 140</span>
+          </div>
+          <label class="check"><input type="checkbox" id="f-consent" required aria-required="true"><span>Cuento con el permiso de su familia para mostrar este nombre.</span></label>
+        </section>
+        <section class="pstep" data-step="4" aria-labelledby="ps4" hidden>
+          <h3 id="ps4" tabindex="-1">Dónde</h3>
+          <p class="plead">Elige la comuna. Después tocarás el lugar en el mapa.</p>
+          <div class="field">
+            <label for="f-comuna">Comuna</label>
+            <select id="f-comuna" name="comuna" required aria-required="true"><option value="">Elige una comuna</option></select>
+          </div>
+          <ul class="avisos" aria-label="Avisos de privacidad">
+            <li>La ubicación se muestra aproximada.</li>
+            <li>Las fotos se revisan antes de publicarse.</li>
+            <li>No publiques datos de menores ni de casos en investigación.</li>
+          </ul>
+        </section>
+        <div class="rfoot">
           <p class="err" id="f-err" role="alert"></p>
+          <div class="rnav">
+            <button class="btn" id="btn-atras" type="button" hidden>Atrás</button>
+            <button class="btn btn-p" id="btn-sig" type="button">Siguiente</button>
+            <button class="btn btn-p" id="btn-ubicar" type="button" hidden>Ubicar en el mapa</button>
+          </div>
         </div>
       </div>
     </div>
@@ -827,6 +962,15 @@ const SCENE=(function(){
     s+='<ellipse cx="'+t[0]+'" cy="'+(266-t[1])+'" rx="'+t[2]+'" ry="'+t[1]+'" fill="var(--mt-1)"/>';});
   return s+'<path d="M0 268Q40 252 86 262T170 258T300 262V272H0Z" fill="var(--mt-2)" fill-opacity=".8"/>';
 })();
+const SCENE_LITE=(function(){let s='';const r=rng(11);
+  for(let i=0;i<22;i++)s+='<circle class="star" style="--d:-'+(r()*4).toFixed(1)+'s" cx="'+(r()*300).toFixed(0)+'" cy="'+(r()*150).toFixed(0)+'" r="'+(.5+r()*.8).toFixed(1)+'" fill="var(--text)" fill-opacity="'+(.35+r()*.5).toFixed(2)+'"/>';
+  return s})();
+/* estrellas y cerros del cielo que se extiende fuera del dibujo (HTML, estaticos) */
+function skyDress(el){
+  const r=rng(31);let h='';
+  for(let i=0;i<46;i++)h+='<i style="left:'+(r()*100).toFixed(1)+'%;top:'+(r()*62).toFixed(1)+'%;width:'+(r()<.2?2:1)+'px;height:'+(r()<.2?2:1)+'px;opacity:'+(.25+r()*.55).toFixed(2)+'"></i>';
+  el.innerHTML=h;
+}
 const STRUCT={
   casita:function(c,r){
     return cross(150,66,'var(--p-cal)')
@@ -953,13 +1097,11 @@ const PIECES={
     for(let k=0;k<4;k++)s+='<circle cx="0" cy="'+(5+k*4)+'" r="1.500" fill="var(--rosary)" stroke="var(--ink)" stroke-width=".7"/>';
     return s+P([[-1.600,21],[1.600,21],[1.600,25],[5,25],[5,27.500],[1.600,27.500],[1.600,32],[-1.600,32],[-1.600,27.500],[-5,27.500],[-5,25],[-1.600,25]],'var(--metal)',70,.2);
   },
-  bandera:function(){
+  bandera:function(){ /* banderin triangular de club generico: dos colores, sin escudo */
     return LN(-14,24,-14,-22,'var(--wood-lt)',2.200,5)
     +'<circle cx="-14" cy="-23" r="2" fill="var(--metal)" stroke="var(--ink)" stroke-width=".8"/>'
-    +P([[-13,-20],[-3,-21],[-3,-3],[-13,-2]],'var(--flag-a)',71,.5)
-    +P([[-3,-21],[7,-19],[7,-1],[-3,-3]],'var(--flag-b)',72,.5)
-    +P([[7,-19],[18,-20],[18,-2],[7,-1]],'var(--flag-c)',73,.5)
-    +'<circle cx="2" cy="-11" r="2.600" fill="var(--flag-a)" stroke="var(--ink)" stroke-width=".7"/>';
+    +P([[-13,-21],[19,-11.500],[-13,-2]],'var(--flag-a)',71,.5)
+    +'<path d="M0 -17.100L6 -15.300L-2 -5.300L-8 -3.500Z" fill="var(--flag-b)"/>';
   },
   botella:function(){
     return P([[-6.500,-8],[6.500,-8],[7,20],[-7,20]],'var(--glass)',74,.6,'fill-opacity=".75"')
@@ -978,7 +1120,7 @@ const PIECES={
     return s;
   }
 };
-const CATALOGO=[['vela','Vela'],['placa','Placa de gracias'],['macetero','Macetero'],['flores_plastico','Flores de plástico'],['flores_frescas','Flores frescas'],['clavel','Clavel rojo'],['vaso','Vaso de agua'],['foto','Foto'],['peluche','Peluche'],['autito','Autito'],['molinete','Molinete'],['rosario','Rosario'],['bandera','Bandera de club'],['botella','Botella'],['moneda','Monedas'],['luces','Luces']];
+const CATALOGO=[['vela','Vela'],['placa','Placa de gracias'],['macetero','Macetero'],['flores_plastico','Flores de plástico'],['flores_frescas','Flores frescas'],['clavel','Clavel rojo'],['vaso','Vaso de agua'],['foto','Foto'],['peluche','Peluche'],['autito','Autito'],['molinete','Molinete'],['rosario','Rosario'],['bandera','Banderín de club'],['botella','Botella'],['moneda','Monedas'],['luces','Luces']];
 const NAMES={};CATALOGO.forEach(function(c){NAMES[c[0]]=c[1]});
 const HIT={_:[22,26,24],vela:[12,32,24],luces:[46,12,14],placa:[30,18,18],bandera:[20,26,26],rosario:[8,22,34],macetero:[16,32,22],clavel:[10,26,24],vaso:[10,14,22]};
 const VB={luces:'-50 -18 100 36',placa:'-32 -20 64 40',macetero:'-18 -32 36 56',_:'-26 -32 52 60'};
@@ -994,7 +1136,7 @@ function pieceG(p,i,edit){
 }
 function animitaInner(d,o){o=o||{};
   const c=colOf(PAINTS,d.paint),r=colOf(ROOFS,d.roof),a=ANCHOR[d.structure];
-  let s=(o.scene?SCENE:'')+(o.ground===false?'':GROUND);
+  let s=(o.scene==='lite'?SCENE_LITE:o.scene?SCENE:'')+(o.ground===false?'':GROUND);
   s+=STRUCT[d.structure](c,r);
   s+='<circle cx="'+a[0]+'" cy="'+(a[1]-6)+'" r="78" fill="url(#g-glow)" fill-opacity=".55" class="glow"/>';
   if(o.mini){d.pieces.filter(function(p){return p.t==='vela'}).slice(0,3).forEach(function(p,i){s+=pieceG(p,i,false)})}
@@ -1026,18 +1168,86 @@ const COMUNA_LL={'Santiago':[-33.437,-70.651],'Providencia':[-33.430,-70.620],'L
 function comunaBy(n){for(let i=0;i<COMUNAS.length;i++)if(COMUNAS[i].name===n)return COMUNAS[i];return COMUNAS[0]}
 
 function pc(t,x,y,age,s){return {t:t,x:x,y:y,age:age||0,s:s||1}}
+/* geometria de cada estructura (viewBox 300x300): donde cabe cada tipo de pieza sin pisarse.
+   row: [y, separacion] de la fila de velas al frente; cap: velas por fila; up: placa o foto dentro del nicho; rosa: rosario;
+   arc: luces; fl: ramos a los lados; fz: objetos en el suelo; flag y mol: bandera y molinete afuera, a un costado. */
+const GEO={
+  casita:{cx:150,w:92,row:[250,22],cap:4,up:[150,202],rosa:[150,188],arc:[150,174],fl:[[86,262],[214,262]],fz:[[44,270],[246,276]],flag:[278,226],mol:[30,232]},
+  templete:{cx:150,w:100,row:[252,22],cap:4,up:[150,208],rosa:[150,196],arc:[150,184],fl:[[62,256],[238,256]],fz:[[34,270],[262,272]],flag:[274,230],mol:[24,236]},
+  ermita:{cx:150,w:80,row:[252,20],cap:4,up:[150,208],rosa:[150,198],arc:[150,124],fl:[[80,262],[220,262]],fz:[[40,272],[260,274]],flag:[272,230],mol:[28,238]},
+  cruz:{cx:150,w:0,vs:[[80,266],[220,266],[58,272],[242,272],[72,278],[228,278]],up:[150,172],rosa:[150,140],arc:[150,108],fl:[[124,266],[176,266],[150,268]],fz:[[26,270],[274,272]],flag:[272,226],mol:[28,230]}
+};
+function vpos(g,i,n){
+  if(g.vs)return g.vs[i%g.vs.length];
+  const cap=g.cap,r=i<cap?0:(i<cap*2-1?1:2),start=r===0?0:(r===1?cap:cap*2-1),inrow=r===0?Math.min(n,cap):(r===1?Math.min(n-cap,cap-1):n-(cap*2-1));
+  const gp=g.row[1]*(r===0?(inrow<=2?1.7:inrow===3?1.25:1):1);
+  return [g.cx+(i-start-(inrow-1)/2)*gp,g.row[0]+r*13];
+}
+/* arma un diseño con las piezas en su sitio: velas al frente en fila, ramos a los lados, objetos en el suelo */
+function mk(st,paint,roof,o){
+  const g=GEO[st],ps=[],v=o.v||[];
+  if(o.arc)ps.push(pc(o.arc,g.arc[0],g.arc[1]));
+  if(o.up){const q=o.up==='rosario'?g.rosa:g.up;ps.push(pc(o.up,q[0],q[1]))}
+  if(o.sdR)ps.push(pc(o.sdR,g.flag[0],g.flag[1]));
+  if(o.sdL)ps.push(pc(o.sdL,g.mol[0],g.mol[1]));
+  if(o.fzL)ps.push(pc(o.fzL,g.fz[0][0],g.fz[0][1]));
+  if(o.fzR)ps.push(pc(o.fzR,g.fz[1][0],g.fz[1][1]));
+  (o.fl||[]).forEach(function(f,i){const q=g.fl[i];ps.push(pc(typeof f==='string'?f:f[0],q[0],q[1],typeof f==='string'?0:f[1]))});
+  v.forEach(function(age,i){const q=vpos(g,i,v.length);ps.push(pc('vela',q[0],q[1],age))});
+  return {structure:st,paint:paint,roof:roof,pieces:ps};
+}
+/* lugar libre para una pieza nueva: prueba los sitios naturales de su tipo y evita pisar a las demas */
+function boxOf(p){const h=hitOf(p.t),s=p.s||1;return [p.x-h[0]*.75*s,p.x+h[0]*.75*s,p.y-h[1]*.7*s,p.y+h[2]*.7*s]}
+function clash(a,b){
+  if(a.t==='vela'&&b.t==='vela'){const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);return (dx<18&&dy<8)||(dx<9&&dy<28)}
+  const A=boxOf(a),B=boxOf(b);return A[0]<B[1]&&A[1]>B[0]&&A[2]<B[3]&&A[3]>B[2];
+}
+function groundGrid(spots,y){
+  const out=[];for(let x=30;x<=270;x+=12)out.push([x,y]);
+  return out.sort(function(a,b){return near(a,spots)-near(b,spots)});
+}
+function near(p,spots){let m=1e9;spots.forEach(function(q){m=Math.min(m,Math.hypot(p[0]-q[0],p[1]-q[1]))});return m}
+function spotsFor(d,t){
+  const g=GEO[d.structure];let c;
+  if(t==='vela'){
+    if(g.vs)c=g.vs.slice();
+    else{
+      c=[];const lo=g.cx-g.w/2+12,hi=g.cx+g.w/2-12;
+      for(let r=0;r<3;r++)for(let x=lo;x<=hi;x+=5)c.push([x,g.row[0]+r*13]);
+      c.sort(function(a,b){return a[1]-b[1]||Math.abs(a[0]-g.cx)-Math.abs(b[0]-g.cx)});
+    }
+    return c.concat(groundGrid([[g.cx,270]],272));
+  }
+  if(t==='luces')return [g.arc];
+  if(t==='foto'||t==='placa')return [g.up];
+  if(t==='rosario')return [g.rosa];
+  if(t==='bandera')return [g.flag,g.mol];
+  if(t==='molinete')return [g.mol,g.flag];
+  if(t==='peluche'||t==='autito'||t==='botella'||t==='moneda')return g.fz.concat(groundGrid(g.fz,272));
+  return g.fl.concat(groundGrid(g.fl,266));
+}
+function freeSpot(d,t,s){
+  const c=spotsFor(d,t);let best=c[0],bs=1e9;
+  for(let i=0;i<c.length;i++){
+    const p={t:t,x:c[i][0],y:c[i][1],s:s||1};let n=0;
+    for(let j=0;j<d.pieces.length;j++)if(clash(p,d.pieces[j]))n++;
+    if(n===0)return c[i];
+    if(n<bs){bs=n;best=c[i]}
+  }
+  return best;
+}
 const EX=[
- {id:'romualdito',lat:-33.452,lng:-70.68,name:'Romualdito',years:'Fecha incierta',dedic:'Animita histórica de Estación Central, visitada por generaciones. Su origen se recuerda de muchas maneras.',comuna:'Estación Central',dx:-6,tipo:'hist',design:{structure:'casita',paint:'cal',roof:'oxido',pieces:[pc('luces',150,176),pc('placa',150,212),pc('vela',122,240,0),pc('vela',150,244,1),pc('vela',176,240,4),pc('flores_plastico',216,246),pc('botella',86,250)]}},
- {id:'elena',lat:-33.508,lng:-70.754,name:'Elena Rojas Vidal',years:'1938 – 2021',dedic:'Mamá y abuela. La que juntaba a todos en la mesa. Aquí seguimos juntos.',comuna:'Maipú',dx:0,design:{structure:'templete',paint:'celeste',roof:'zinc',pieces:[pc('foto',150,204),pc('vela',124,242,0),pc('vela',176,240,3),pc('flores_frescas',150,246,3),pc('molinete',234,236)]}},
- {id:'aurelio',lat:-33.457,lng:-70.601,name:'Aurelio Pinto',years:'1950 – 2020',dedic:'Tu taller sigue oliendo a madera. Gracias por enseñarnos a arreglar las cosas.',comuna:'Ñuñoa',dx:0,design:{structure:'ermita',paint:'verde',roof:'zinc',pieces:[pc('vela',128,244,6),pc('vela',172,244,7),pc('flores_frescas',150,248,9),pc('moneda',120,262),pc('bandera',252,214),pc('autito',150,264)]}},
- {id:'carmen',lat:-33.526,lng:-70.599,name:'Carmen Gloria Leiva',years:'1961 – 2022',dedic:'Tu risa en la cocina sigue en cada rincón de la casa.',comuna:'La Florida',dx:0,design:{structure:'cruz',paint:'cal',roof:'azul',pieces:[pc('rosario',150,160),pc('vela',126,260,1),pc('vela',152,262,0),pc('vela',178,260,5),pc('flores_frescas',92,250,0),pc('flores_plastico',208,252)]}},
- {id:'luis',lat:-33.401,lng:-70.637,name:'Luis Bravo',years:'1955 – 2017',dedic:'Hincha de toda la vida y amigo de la esquina. Se te echa de menos en la sede.',comuna:'Recoleta',dx:26,design:{structure:'casita',paint:'azul',roof:'zinc',pieces:[pc('luces',150,176),pc('foto',150,214),pc('vela',122,244,2),pc('vela',178,244,6),pc('bandera',50,214),pc('botella',224,254),pc('moneda',150,264)]}},
- {id:'hernan',lat:-33.416,lng:-70.666,name:'Hernán Tapia',years:'1946 – 2019',dedic:'Gracias por cada domingo en familia.',comuna:'Independencia',dx:0,design:{structure:'casita',paint:'amarillo',roof:'oxido',pieces:[pc('vela',120,242,0),pc('vela',150,246,2),pc('vela',180,242,1),pc('flores_frescas',150,262,1),pc('peluche',224,248),pc('molinete',74,232)]}},
- {id:'rosario',lat:-33.439,lng:-70.692,name:'Rosario Cortés',years:'1944 – 2016',dedic:'Madre de cuatro, rezó por todos. Ahora rezamos por ella.',comuna:'Quinta Normal',dx:0,design:{structure:'templete',paint:'verde',roof:'oxido',pieces:[pc('rosario',150,196),pc('vela',120,242,0),pc('vela',180,242,0),pc('flores_plastico',150,248)]}},
- {id:'julio',lat:-33.608,lng:-70.574,name:'Julio Escobar',years:'1980 – 2023',dedic:'Manejaste media ciudad. Ahora descansa del camino.',comuna:'Puente Alto',dx:0,design:{structure:'ermita',paint:'azul',roof:'zinc',pieces:[pc('placa',150,196),pc('vela',124,246,1),pc('vela',176,246,3),pc('autito',150,264),pc('molinete',240,236),pc('bandera',56,214)]}},
- {id:'teresa',lat:-33.499,lng:-70.647,name:'Teresa Fuentes',years:'1933 – 2015',dedic:'Mi vieja querida, gracias por todo lo que nos diste.',comuna:'San Miguel',dx:0,design:{structure:'ermita',paint:'celeste',roof:'oxido',pieces:[pc('placa',150,196),pc('vela',150,240,5),pc('flores_frescas',128,252,7),pc('flores_frescas',172,252,4),pc('macetero',232,250)]}},
- {id:'marcela',lat:-33.441,lng:-70.763,name:'Marcela Soto Ortiz',years:'1969 – 2020',dedic:'Maestra de corazón. Tus alumnos no te olvidan.',comuna:'Pudahuel',dx:0,design:{structure:'casita',paint:'verde',roof:'zinc',pieces:[pc('foto',150,208),pc('vela',124,242,0),pc('vela',150,246,0),pc('vela',176,242,1),pc('peluche',84,250)]}},
- {id:'ricardo',lat:-33.432,lng:-70.618,name:'Ricardo Navarro',years:'1958 – 2021',dedic:'Un buen vecino. Gracias por las conversaciones en la vereda.',comuna:'Providencia',dx:0,design:{structure:'cruz',paint:'amarillo',roof:'zinc',pieces:[pc('vela',130,262,2),pc('vela',172,262,4),pc('botella',208,258),pc('moneda',100,268)]}}
+ {id:'romualdito',lat:-33.452,lng:-70.68,name:'Romualdito',years:'Fecha incierta',dedic:'Animita histórica de Estación Central, visitada por generaciones. Su origen se recuerda de muchas maneras.',comuna:'Estación Central',dx:-6,tipo:'hist',design:mk('casita','cal','oxido',{arc:'luces',up:'placa',v:[0,1,4,2,6],fl:['flores_plastico'],fzL:'botella',sdR:'bandera'})},
+ {id:'elena',lat:-33.508,lng:-70.754,name:'Elena Rojas Vidal',years:'1938 – 2021',dedic:'Mamá y abuela. La que juntaba a todos en la mesa. Aquí seguimos juntos.',comuna:'Maipú',dx:0,design:mk('templete','celeste','zinc',{up:'foto',v:[0,3,1],fl:[['flores_frescas',3]],sdR:'molinete'})},
+ {id:'aurelio',lat:-33.457,lng:-70.601,name:'Aurelio Pinto',years:'1950 – 2020',dedic:'Tu taller sigue oliendo a madera. Gracias por enseñarnos a arreglar las cosas.',comuna:'Ñuñoa',dx:0,design:mk('ermita','verde','zinc',{up:'placa',v:[6,7,2],fl:[['flores_frescas',9]],fzL:'moneda',fzR:'autito',sdR:'bandera'})},
+ {id:'carmen',lat:-33.526,lng:-70.599,name:'Carmen Gloria Leiva',years:'1961 – 2022',dedic:'Tu risa en la cocina sigue en cada rincón de la casa.',comuna:'La Florida',dx:0,design:mk('cruz','cal','azul',{up:'rosario',v:[1,0,5,3],fl:[['flores_frescas',0],'flores_plastico'],fzR:'peluche'})},
+ {id:'luis',lat:-33.401,lng:-70.637,name:'Luis Bravo',years:'1955 – 2017',dedic:'Hincha de toda la vida y amigo de la esquina. Se te echa de menos en la sede.',comuna:'Recoleta',dx:26,design:mk('casita','azul','zinc',{arc:'luces',up:'foto',v:[2,6,0],fzR:'botella',fzL:'moneda',sdR:'bandera'})},
+ {id:'hernan',lat:-33.416,lng:-70.666,name:'Hernán Tapia',years:'1946 – 2019',dedic:'Gracias por cada domingo en familia.',comuna:'Independencia',dx:0,design:mk('casita','amarillo','oxido',{v:[0,2,1],fl:[['flores_frescas',1]],fzR:'peluche',sdL:'molinete'})},
+ {id:'rosario',lat:-33.439,lng:-70.692,name:'Rosario Cortés',years:'1944 – 2016',dedic:'Madre de cuatro, rezó por todos. Ahora rezamos por ella.',comuna:'Quinta Normal',dx:0,design:mk('templete','verde','oxido',{up:'rosario',v:[0,0],fl:['flores_plastico']})},
+ {id:'julio',lat:-33.608,lng:-70.574,name:'Julio Escobar',years:'1980 – 2023',dedic:'Manejaste media ciudad. Ahora descansa del camino.',comuna:'Puente Alto',dx:0,design:mk('ermita','azul','zinc',{up:'placa',v:[1,3],fzL:'autito',sdR:'molinete',sdL:'bandera'})},
+ {id:'teresa',lat:-33.499,lng:-70.647,name:'Teresa Fuentes',years:'1933 – 2015',dedic:'Mi vieja querida, gracias por todo lo que nos diste.',comuna:'San Miguel',dx:0,design:mk('ermita','celeste','oxido',{up:'placa',v:[5,0,2],fl:[['flores_frescas',7],['flores_frescas',4]],fzR:'macetero'})},
+ {id:'marcela',lat:-33.441,lng:-70.763,name:'Marcela Soto Ortiz',years:'1969 – 2020',dedic:'Maestra de corazón. Tus alumnos no te olvidan.',comuna:'Pudahuel',dx:0,design:mk('casita','verde','zinc',{up:'foto',v:[0,0,1],fzL:'peluche',fl:[['flores_frescas',0]]})},
+ {id:'ricardo',lat:-33.432,lng:-70.618,name:'Ricardo Navarro',years:'1958 – 2021',dedic:'Un buen vecino. Gracias por las conversaciones en la vereda.',comuna:'Providencia',dx:0,design:mk('cruz','amarillo','zinc',{v:[2,4],fzR:'botella',fzL:'moneda',fl:['clavel']})}
 ];
 EX.forEach(function(a){a.ejemplo=true});
 /* animitas de una misma comuna se abren en abanico para no taparse */
@@ -1352,10 +1562,16 @@ const Real=(function(){
     return get(STYLES[0]).catch(function(){return get(STYLES[1])});
   }
   function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+  function isSmall(){return matchMedia('(pointer:coarse) and (max-width:900px)').matches||window.innerWidth<760}
+  let lastSmall=null,rawStyle=null,rsT=0;
+  /* al girar o cambiar de tamano, las calles se recolorean si cruzamos el limite celular/escritorio */
+  function restyle(){clearTimeout(rsT);rsT=setTimeout(function(){if(!map||!R.ready||!rawStyle)return;const sm=isSmall();if(sm===lastSmall)return;lastSmall=sm;try{map.setStyle(candle(JSON.parse(rawStyle)))}catch(_){}},250)}
+  window.addEventListener('resize',restyle);window.addEventListener('orientationchange',restyle);
   /* estilo «luz de vela»: se recolorea el JSON de OpenFreeMap con los tokens del sitio */
   function candle(st){
+    const small=isSmall(); /* en celular las calles van mas bajas */
     const C={land:tok('--m-land'),land2:tok('--m-land-2'),water:tok('--m-water'),river:tok('--m-river'),riverHi:tok('--m-river-hi'),riverGlow:tok('--m-river-glow'),
-      road:tok('--m-road'),roadHi:tok('--m-road-hi'),roadTop:tok('--m-road-top'),roadGlow:tok('--m-road-glow'),park:tok('--m-park'),cem:tok('--m-cem'),
+      road:tok('--m-road'),roadHi:tok('--m-road-hi'),roadTop:tok(small?'--m-road-top-sm':'--m-road-top'),roadGlow:tok(small?'--m-road-glow-sm':'--m-road-glow'),park:tok('--m-park'),cem:tok('--m-cem'),
       bld:tok('--m-bld'),rail:tok('--m-rail'),halo:tok('--m-halo'),label:tok('--m-label'),pool:tok('--pool')};
     const glow={}; /* calles principales y rio: brillo tenue debajo del trazo */
     delete st.sprite;
@@ -1442,7 +1658,7 @@ const Real=(function(){
   }
   function build(style){
     clearTimeout(timer);
-    let st;try{st=candle(style)}catch(e){return fail(e)}
+    let st;try{rawStyle=JSON.stringify(style);lastSmall=isSmall();st=candle(style)}catch(e){return fail(e)}
     $('mapreal').hidden=false; /* invisible hasta que cargue: la escena ilustrada sigue a la vista */
     needsFit=$('maplib').clientWidth<10;
     try{
@@ -1639,21 +1855,37 @@ function counts(a){
   const f=a.design.pieces.filter(function(p){return (p.t==='flores_frescas'&&(p.age||0)<10)||p.t==='flores_plastico'||p.t==='clavel'}).length;
   return [v,f];
 }
-function showCounts(a){
-  const c=counts(a);
-  $('n-velas').textContent=c[0];$('n-flores').textContent=c[1];
-  $('l-velas').textContent=c[0]===1?'vela encendida':'velas encendidas';
-  $('l-flores').textContent=c[1]===1?'flor':'flores';
+/* fila de velas y flores: lo que le han dejado, en pequeño; el numero va aparte y discreto */
+const OFR_MAX=14;
+function ofrLi(p,cls,w){
+  return '<li class="'+cls+'" style="width:'+w+'px"><svg viewBox="'+(p.t==='vela'?'-12 -34 24 58':'-17 -25 34 52')+'" aria-hidden="true">'+PIECES[p.t](p)+'</svg></li>';
+}
+function isFlor(p){return (p.t==='flores_frescas'&&(p.age||0)<10)||p.t==='flores_plastico'||p.t==='clavel'}
+function renderOfr(a,fresh){
+  const ps=a.design.pieces,vs=ps.filter(function(p){return p.t==='vela'&&(p.age||0)<7}),fs=ps.filter(isFlor);
+  function row(list,id,w){
+    const el=$(id),shown=list.slice(-OFR_MAX),extra=list.length-shown.length;
+    el.innerHTML=shown.map(function(p){return ofrLi(p,p===fresh?'nu':'',w)}).join('')+(extra>0?'<li class="more" style="width:auto">+'+extra+'</li>':'');
+    el.hidden=!list.length;
+  }
+  row(vs,'ofr-velas',26);row(fs,'ofr-flores',34);
+  const c=[vs.length,fs.length],t=[];
+  if(c[0])t.push(c[0]+(c[0]===1?' vela encendida':' velas encendidas'));
+  if(c[1])t.push(c[1]+(c[1]===1?' flor':' flores'));
+  $('ofr-n').textContent=t.length?t.join(' · '):'Aún no hay ofrendas. Puedes dejar la primera.';
+  return c;
+}
+function showCounts(a,fresh){
+  const c=renderOfr(a,fresh);
   $('fi-art').setAttribute('aria-label','Dibujo de la animita de '+a.name+', con '+c[0]+(c[0]===1?' vela encendida':' velas encendidas')+' y '+c[1]+(c[1]===1?' flor':' flores'));
 }
 function renderFicha(){
   const a=byId(S.sel);
-  $('fi-art').innerHTML=animitaInner(a.design,{scene:true,layerId:'fi-layer'});
+  $('fi-art').innerHTML=animitaInner(a.design,{scene:'lite',layerId:'fi-layer'});
   fiLayer=$('fi-layer');
   const fa=$('fi-art'),firstTime=!SEEN[a.id];SEEN[a.id]=1;
   $('view-animita').classList.toggle('ent1',firstTime);fa.classList.toggle('fi-in',firstTime);
   clearTimeout(renderFicha.t);if(firstTime)renderFicha.t=setTimeout(function(){fa.classList.remove('fi-in')},1500);
-  $('fi-art').setAttribute('aria-label','Dibujo de la animita de '+a.name);
   $('fi-tag').textContent=tagOf(a);
   $('h-animita').textContent=a.name;
   $('fi-years').textContent=a.years||'';$('fi-years').hidden=!a.years;
@@ -1674,16 +1906,16 @@ function lightMoment(scene,layer,p){
   layer.appendChild(puff);
 }
 function offer(kind){
-  const a=byId(S.sel),an=ANCHOR[a.design.structure],r=Math.random,m=$('fi-msg');
+  const a=byId(S.sel),m=$('fi-msg');
   if(a.design.pieces.length>=40){m.textContent='Esta animita ya tiene muchas ofrendas.';return}
-  const p=kind==='vela'?pc('vela',an[0]+(r()-.5)*76,an[1]+r()*10,0):pc('flores_frescas',an[0]+(r()-.5)*120,an[1]+8+r()*8,0);
+  const t=kind==='vela'?'vela':'flores_frescas',q=freeSpot(a.design,t),p=pc(t,q[0],q[1],0);
   a.design.pieces.push(p);
   const fa=$('fi-art');
   clearTimeout(renderFicha.t);fa.classList.remove('fi-in');
   fiLayer.insertAdjacentHTML('beforeend',pieceG(p,-1,false));
   fiLayer.lastElementChild.firstElementChild.classList.add('enter');
-  if(kind==='vela')lightMoment(fa.parentNode,fiLayer,p);
-  showCounts(a);
+  if(kind==='vela')lightMoment($('fscene'),fiLayer,p);
+  showCounts(a,p);
   m.textContent=kind==='vela'?'Encendiste una vela. Dura 7 días.':'Dejaste una flor. Se marchita en unos 10 días.';
   m.classList.remove('show');void m.offsetWidth;m.classList.add('show');
   renderMarkers();
@@ -1692,6 +1924,7 @@ function renderStrip(){
   const items=[['vela',0,'Vela nueva'],['vela',3,'Día 3'],['vela',6,'Día 6, casi apagada'],['vela',7,'Día 7, apagada'],['flores_frescas',0,'Flores frescas'],['flores_frescas',5,'Día 5'],['flores_frescas',10,'Día 10, marchitas']];
   $('strip').innerHTML=items.map(function(it){const p=pc(it[0],0,0,it[1]);
     return '<li><figure><svg viewBox="-24 -34 48 66" aria-hidden="true"><circle cx="0" cy="12" r="30" fill="url(#g-glow)" fill-opacity=".25"/>'+PIECES[it[0]](p)+'</svg><figcaption>'+it[2]+'</figcaption></figure></li>'}).join('');
+  skyDress($('fsky'));skyDress($('stage-sky'));
 }
 function initFicha(){
   $('btn-vela').addEventListener('click',function(){offer('vela')});
@@ -1702,7 +1935,9 @@ function initFicha(){
 }
 
 /* ---------- EDITOR ---------- */
-const D={structure:'casita',paint:'cal',roof:'oxido',pieces:[],sel:-1};
+const D={structure:'casita',paint:'cal',roof:'oxido',pieces:[],sel:-1,pristine:true};
+function touched(){D.pristine=false}
+function seedPieces(){D.pieces=mk(D.structure,'','',{v:[0,0],fl:['flores_frescas']}).pieces;D.sel=-1}
 let stage=null;
 function renderStage(){
   stage.innerHTML=animitaInner(D,{edit:true,scene:true,layerId:'ed-layer'})+'<g id="ring"><rect id="ringr" fill="none" stroke="var(--focus)" stroke-width="1.400" stroke-dasharray="4 3" rx="2" visibility="hidden"/></g>';
@@ -1719,6 +1954,7 @@ function updateRing(){
   $('ed-tools').hidden=!p;
   stage.querySelectorAll('.pc').forEach(function(g){const i=+g.dataset.i;g.setAttribute('tabindex',(i===D.sel||(D.sel<0&&i===0))?'0':'-1')});
   const c=pieceCounts(D.pieces);
+  const pn=$('piece-n');if(pn)pn.textContent=D.pieces.length+' de 40 piezas';
   stage.setAttribute('aria-label','Escenario de la animita, con '+c[0]+(c[0]===1?' vela':' velas')+' y '+c[1]+(c[1]===1?' flor':' flores')+'. Las piezas se mueven con el puntero, con las flechas o con los botones.');
   moveRing();
 }
@@ -1734,12 +1970,10 @@ function svgPt(ev){const pt=stage.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clien
 function say(t){$('ed-hint').textContent=t}
 function addPiece(t,pos){
   if(D.pieces.length>=40){say('La animita ya tiene muchas piezas. Quita alguna para agregar otra.');return}
-  const a=ANCHOR[D.structure],r=Math.random;
-  let x=a[0]+(r()-.5)*70,y=a[1]+(r()-.5)*14;
-  if(t==='luces')y=a[1]-70;if(t==='bandera'){x=D.structure==='cruz'?70:a[0]-100;y=a[1]-24}if(t==='foto'||t==='placa')y=a[1]-34;if(t==='rosario')y=a[1]-70;
+  const q=freeSpot(D,t);let x=q[0],y=q[1];
   if(pos){x=pos.x;y=pos.y}
   const p={t:t,x:clamp(x,12,288),y:clamp(y,16,284),age:0,s:1};
-  D.pieces.push(p);D.sel=D.pieces.length-1;
+  D.pieces.push(p);D.sel=D.pieces.length-1;touched();
   /* solo se inserta la pieza nueva, sin reconstruir el escenario */
   const lay=$('ed-layer');
   lay.insertAdjacentHTML('beforeend',pieceG(p,D.sel,true));
@@ -1760,10 +1994,19 @@ function initEditor(){
     return '<li><button type="button" id="cat-'+c[0]+'" data-add="'+c[0]+'"><svg viewBox="'+(VB[c[0]]||VB._)+'" aria-hidden="true">'+PIECES[c[0]]({age:0,x:0})+'</svg>'+esc(c[1])+'</button></li>'}).join('');
   $('f-comuna').insertAdjacentHTML('beforeend',COMUNAS.map(function(c){return c.name}).sort(function(a,b){return a.localeCompare(b,'es')}).map(function(n){return '<option>'+esc(n)+'</option>'}).join(''));
   // semilla del escenario
-  D.pieces=[pc('vela',124,242,0),pc('vela',176,242,0),pc('flores_frescas',150,246,0)];
+  seedPieces();
   renderStage();
 
-  document.querySelectorAll('input[name=estructura]').forEach(function(i){i.addEventListener('change',function(){D.structure=i.value;renderStage()})});
+  document.querySelectorAll('input[name=estructura]').forEach(function(i){i.addEventListener('change',function(){
+    D.structure=i.value;
+    if(D.pristine)seedPieces();
+    else if(D.pieces.length){ /* las piezas ya movidas se acomodan a la nueva estructura sin pisarse */
+      const old=D.pieces;D.pieces=[];D.sel=-1;
+      old.forEach(function(p){const q=freeSpot(D,p.t,p.s);D.pieces.push({t:p.t,x:q[0],y:q[1],age:p.age||0,s:p.s||1})});
+      renderStage();say('Las piezas se acomodaron a la nueva estructura. Puedes volver a moverlas.');return;
+    }
+    renderStage();
+  })});
   document.querySelectorAll('input[name=pintura]').forEach(function(i){i.addEventListener('change',function(){D.paint=i.value;swName(PAINTS,'sn-pintura',i.value);renderStage()})});
   document.querySelectorAll('input[name=techo]').forEach(function(i){i.addEventListener('change',function(){D.roof=i.value;swName(ROOFS,'sn-techo',i.value);renderStage()})});
 
@@ -1784,17 +2027,17 @@ function initEditor(){
   let raf=0;
   stage.addEventListener('pointermove',function(e){
     if(!drag||e.pointerId!==drag.id)return;
-    const pt=svgPt(e);drag.p.x=clamp(pt.x-drag.ox,8,292);drag.p.y=clamp(pt.y-drag.oy,12,288);
+    const pt=svgPt(e),nx=clamp(pt.x-drag.ox,8,292),ny=clamp(pt.y-drag.oy,12,288);if(Math.abs(nx-drag.p.x)>.5||Math.abs(ny-drag.p.y)>.5)drag.moved=true;drag.p.x=nx;drag.p.y=ny;
     if(!raf)raf=requestAnimationFrame(function(){raf=0;if(drag)place(drag.p,drag.g)});
   });
-  function end(e){if(drag&&e.pointerId===drag.id){if(raf){cancelAnimationFrame(raf);raf=0}place(drag.p,drag.g);drag.g.classList.remove('drag');$('stage-box').classList.remove('dragging');say(NAMES[drag.p.t]+' movida.');drag=null}}
+  function end(e){if(drag&&e.pointerId===drag.id){if(drag.moved)touched();if(raf){cancelAnimationFrame(raf);raf=0}place(drag.p,drag.g);drag.g.classList.remove('drag');$('stage-box').classList.remove('dragging');say(NAMES[drag.p.t]+' movida.');drag=null}}
   stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);stage.addEventListener('lostpointercapture',end);
   stage.addEventListener('contextmenu',function(e){e.preventDefault()});
   stage.addEventListener('focusin',function(e){const g=e.target.closest&&e.target.closest('.pc');if(g&&D.sel!==+g.dataset.i){D.sel=+g.dataset.i;updateRing()}});
   const DIR={'-1,0':'a la izquierda','1,0':'a la derecha','0,-1':'hacia arriba','0,1':'hacia abajo'};
   function nudge(dx,dy){
     const p=D.pieces[D.sel];if(!p)return;
-    p.x=clamp(p.x+dx,8,292);p.y=clamp(p.y+dy,12,288);
+    p.x=clamp(p.x+dx,8,292);p.y=clamp(p.y+dy,12,288);touched();
     const g=stage.querySelector('.pc[data-i="'+D.sel+'"]');if(g)place(p,g);
     say(NAMES[p.t]+' movida '+DIR[Math.sign(dx)+','+Math.sign(dy)]+'.');
   }
@@ -1809,13 +2052,13 @@ function initEditor(){
   });
   [['ed-izq',-6,0],['ed-der',6,0],['ed-arr',0,-6],['ed-abj',0,6]].forEach(function(b){$(b[0]).addEventListener('click',function(){nudge(b[1],b[2])})});
   function removeSel(){
-    if(D.sel<0)return;const i=D.sel,n=NAMES[D.pieces[i].t];D.pieces.splice(i,1);D.sel=-1;renderStage();say(n+' quitada.');
+    if(D.sel<0)return;const i=D.sel,n=NAMES[D.pieces[i].t];D.pieces.splice(i,1);touched();D.sel=-1;renderStage();say(n+' quitada.');
     const nx=Math.min(i,D.pieces.length-1),g=nx>=0?stage.querySelector('.pc[data-i="'+nx+'"]'):null;
     if(g){g.focus({preventScroll:true})}else{stage.setAttribute('tabindex','-1');stage.focus({preventScroll:true})}
   }
   $('ed-quitar').addEventListener('click',removeSel);
   $('ed-frente').addEventListener('click',function(){if(D.sel<0)return;const p=D.pieces.splice(D.sel,1)[0];D.pieces.push(p);D.sel=D.pieces.length-1;renderStage();say('Pieza al frente.')});
-  function size(f){const p=D.pieces[D.sel];if(!p)return;p.s=clamp(+((p.s||1)*f).toFixed(2),.5,2.2);const g=stage.querySelector('.pc[data-i="'+D.sel+'"]');if(g)place(p,g)}
+  function size(f){const p=D.pieces[D.sel];if(!p)return;p.s=clamp(+((p.s||1)*f).toFixed(2),.5,2.2);touched();const g=stage.querySelector('.pc[data-i="'+D.sel+'"]');if(g)place(p,g)}
   $('ed-mas').addEventListener('click',function(){size(1.2)});
   $('ed-menos').addEventListener('click',function(){size(1/1.2)});
 
@@ -1845,17 +2088,59 @@ function initEditor(){
   function fail(el,msg){clearErr();$('f-err').textContent=msg;el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','f-err');el.focus()}
   ['f-nombre','f-desde','f-hasta'].forEach(function(id){$(id).addEventListener('input',clearErr)});
   ['f-comuna','f-consent'].forEach(function(id){$(id).addEventListener('change',clearErr)});
+  /* la placa del escenario muestra el nombre mientras se escribe */
+  const sp=$('splaque');
+  function plaque(){const n=$('f-nombre').value.trim();sp.hidden=!n;sp.firstElementChild.textContent=n}
+  $('f-nombre').addEventListener('input',plaque);
+
+  /* ritual en 4 pasos: estructura y colores, ofrendas, a quien recuerdas, donde */
+  const NSTEP=4;let step=1,maxStep=1;
+  function bad(v){return v&&(!/^\d{4}$/.test(v)||+v<1800||+v>2100)}
+  /* devuelve [campo, mensaje] si el paso tiene un problema; los pasos 1 y 2 no piden nada */
+  function problem(n){
+    if(n===3){
+      if(!$('f-nombre').value.trim())return [$('f-nombre'),'Escribe el nombre de quien recuerdas.'];
+      if(!$('f-consent').checked)return [$('f-consent'),'Confirma el permiso de la familia para continuar.'];
+      const d1=$('f-desde').value,d2=$('f-hasta').value;
+      if(bad(d1))return [$('f-desde'),'Escribe el año de nacimiento con 4 cifras, entre 1800 y 2100.'];
+      if(bad(d2))return [$('f-hasta'),'Escribe el año de fallecimiento con 4 cifras, entre 1800 y 2100.'];
+      if(d1&&d2&&+d1>+d2)return [$('f-desde'),'El año de nacimiento no puede ser posterior al de fallecimiento.'];
+    }
+    if(n===4&&!$('f-comuna').value)return [$('f-comuna'),'Elige una comuna. Se mostrará una ubicación aproximada.'];
+    return null;
+  }
+  function validate(n){const p=problem(n);if(p){fail(p[0],p[1]);return false}clearErr();return true}
+  const ritual=$('ritual'),panels=document.querySelectorAll('.pstep'),stepBtns=document.querySelectorAll('#steps button');
+  function goStep(n,dir,o){
+    o=o||{};n=clamp(n,1,NSTEP);const prev=step;step=n;maxStep=Math.max(maxStep,n);clearErr();
+    panels.forEach(function(p){const on=+p.dataset.step===n;p.hidden=!on;p.classList.remove('in','back');
+      if(on&&n!==prev){void p.offsetWidth;p.classList.add('in');if(n<prev)p.classList.add('back');p.addEventListener('animationend',function f(){p.classList.remove('in','back');p.removeEventListener('animationend',f)})}});
+    stepBtns.forEach(function(b){const k=+b.dataset.go;b.disabled=k>maxStep;
+      b.parentNode.classList.toggle('done',k<n);
+      if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    $('steps-now').textContent='Paso '+n+' de '+NSTEP;
+    $('btn-atras').hidden=n===1;$('btn-sig').hidden=n===NSTEP;$('btn-ubicar').hidden=n!==NSTEP;
+    if(o.noFocus)return;
+    const h=$('ps'+n);
+    if(n!==prev){
+      /* en celular el escenario es fijo: el paso se acomoda justo debajo */
+      const top=$('steps').getBoundingClientRect().top,lim=ritual.querySelector('.stage-col').getBoundingClientRect().bottom;
+      if(matchMedia('(max-width:699px)').matches&&top<lim)window.scrollBy(0,top-lim-8);
+      h.focus({preventScroll:true});
+    }
+  }
+  $('btn-sig').addEventListener('click',function(){if(validate(step))goStep(step+1,'fwd')});
+  $('btn-atras').addEventListener('click',function(){goStep(step-1,'back')});
+  stepBtns.forEach(function(b){b.addEventListener('click',function(){const k=+b.dataset.go;if(k<=maxStep&&k!==step){if(k>step&&!validate(step))return;goStep(k,k>step?'fwd':'back')}})});
+  /* con el teclado abierto en celular el escenario se encoge para no tapar el campo */
+  let tt=0;
+  ritual.addEventListener('focusin',function(e){if(e.target.matches('input[type=text],textarea')){clearTimeout(tt);ritual.classList.add('typing')}});
+  ritual.addEventListener('focusout',function(){clearTimeout(tt);tt=setTimeout(function(){ritual.classList.remove('typing')},150)});
+  goStep(1,'fwd',{noFocus:true});
   $('btn-ubicar').addEventListener('click',function(){
-    const name=$('f-nombre').value.trim(),com=$('f-comuna').value;
-    if(!name)return fail($('f-nombre'),'Escribe el nombre de quien recuerdas.');
-    if(!com)return fail($('f-comuna'),'Elige una comuna. Se mostrará una ubicación aproximada.');
-    if(!$('f-consent').checked)return fail($('f-consent'),'Confirma el permiso de la familia para continuar.');
+    for(let n=3;n<=NSTEP;n++){const p=problem(n);if(p){if(step!==n)goStep(n,'back',{noFocus:true});fail(p[0],p[1]);return}}
     clearErr();
-    const d1=$('f-desde').value,d2=$('f-hasta').value;
-    function bad(v){return v&&(!/^\d{4}$/.test(v)||+v<1800||+v>2100)}
-    if(bad(d1))return fail($('f-desde'),'Escribe el año de nacimiento con 4 cifras, entre 1800 y 2100.');
-    if(bad(d2))return fail($('f-hasta'),'Escribe el año de fallecimiento con 4 cifras, entre 1800 y 2100.');
-    if(d1&&d2&&+d1>+d2)return fail($('f-desde'),'El año de nacimiento no puede ser posterior al de fallecimiento.');
+    const name=$('f-nombre').value.trim(),com=$('f-comuna').value,d1=$('f-desde').value,d2=$('f-hasta').value;
     const years=d1&&d2?d1+' – '+d2:(d1?'Nació en '+d1:(d2?'Falleció en '+d2:''));
     const design=JSON.parse(JSON.stringify({structure:D.structure,paint:D.paint,roof:D.roof,pieces:D.pieces}));
     const an={id:'nueva',name:name,years:years,dedic:ded.value.trim(),comuna:com,nueva:true,design:design};
